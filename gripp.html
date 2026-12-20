@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="styles.css?v=nv14" />
 <link rel="stylesheet" href="pages.css?v=u28" />
 <link rel="stylesheet" href="sub.css?v=d17" />
-<link rel="stylesheet" href="assets/gripp/desk.css?v=6" />
+<link rel="stylesheet" href="assets/gripp/desk.css?v=8" />
 
 </head>
 <body data-page="gripp">
@@ -62,16 +62,15 @@
         </div>
 
         <div class="cell g-mach">
-          <span class="lb"><span id="bName">Prototype 01</span><em id="bOwned">0 of 8 paid</em></span>
+          <span class="lb"><span id="bName">Prototype 01</span><em id="bOwned">Loading</em></span>
           <div class="g-mach-in">
             <canvas id="bCv" aria-label="The machine drawn in cells. Each part lights up when the fees have paid for it."></canvas>
-            <div class="g-parts" id="bParts"></div>
+            <div class="g-load"><span class="sm">Build loading</span><b class="an chrome" id="bPct">0%</b><div class="g-blocks" id="bBlocks"></div><span class="g-of" id="bOf">$0 of $5,000</span></div>
           </div>
-          <div class="g-save"><span class="sm">Saving for</span><b id="bSave">Frame and cabinet</b></div>
           <div class="g-stats">
             <div><span class="sm">Still needed</span><b id="gBal">$5,000</b></div>
             <div><span class="sm">Fees collected</span><b id="gIn">$0</b></div>
-            <div><span class="sm">Paid so far</span><b id="bPct">0%</b></div>
+            <div><span class="sm">Full cost</span><b id="bCost">$5,000</b></div>
           </div>
         </div>
 
@@ -93,7 +92,7 @@
           <div class="cell">
             <span class="lb">Every creator fee</span>
             <div class="g-bar"><i style="--w:70%"><b>70%</b></i><i style="--w:20%"><b>20%</b></i><i style="--w:10%"><b>10%</b></i></div>
-            <div><div class="row"><b>Builds the next machine</b><span>70%</span></div><div class="row"><b>Buys the token on the market</b><span>20%</span></div><div class="row"><b>Free grabs for holders</b><span>10%</span></div></div>
+            <div><div class="row ic"><img src="assets/bench/claw-chrome.webp" alt="" /><b>Builds the next machine</b><span>70%</span></div><div class="row ic"><img src="assets/gripp/ic-buyback.webp" alt="" /><b>Buys the token on the market</b><span>20%</span></div><div class="row ic"><img src="assets/gripp/ic-grab.webp" alt="" /><b>Free grabs for holders</b><span>10%</span></div></div>
           </div>
           <div class="cell" style="flex:1">
             <span class="lb">His rules</span>
@@ -129,6 +128,6 @@
 <script src="sub.js?v=x7"></script>
 <script src="notify.js?v=7" defer></script>
 <script src="assets/gripp/build.js?v=4"></script>
-<script src="assets/gripp/desk.js?v=5"></script>
+<script src="assets/gripp/desk.js?v=7"></script>
 </body>
 </html>

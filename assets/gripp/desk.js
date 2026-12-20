@@ -72,13 +72,13 @@
     T.fee=$("gIn").textContent=usd(f.collected_usd||0);T.mach=paid+" of "+all;$("gMachK").textContent=paid+" of "+all+" paid";
     const wp=open&&open.x.parts?open:rows.find(r=>r.x.parts);
     if(wp){let l=wp===open?open.got:0;const ps=wp.x.parts.map(p=>{const got=Math.max(0,Math.min(l,p.usd));l-=got;return {n:p.n,usd:p.usd,k:p.k,f:got/p.usd}});
-      const ci=ps.findIndex(p=>p.f<1);$("bName").textContent=wp.x.name;$("bOwned").textContent=ps.filter(p=>p.f>=1).length+" of "+ps.length+" paid";T.save=$("bSave").textContent=ci<0?"All paid":ps[ci].n;
-      $("bParts").innerHTML=ps.map((p,i)=>'<div class="g-part'+(p.f>=1?" paid":i===ci?" now":"")+'" data-i="'+i+'"><b>'+esc(p.n)+"</b><span>"+(p.f>=1?"Paid":usd(p.usd))+'</span><i><u data-w="'+(p.f*100)+'"></u></i></div>').join("");
-      if(build){build.set(ps,ci);$("bParts").onmouseover=e=>{const r=e.target.closest(".g-part");build.hover(r?ps[r.dataset.i].k:null)};$("bParts").onmouseleave=()=>build.hover(null)}}
+      const ci=ps.findIndex(p=>p.f<1),fr=wp===open?open.got/wp.x.cost:0,N=20,on=Math.floor(fr*N);$("bName").textContent=wp.x.name;$("bOwned").textContent=fr>=1?"Paid":"Loading";T.save=wp.x.name;
+      $("bBlocks").innerHTML=Array.from({length:N},(_,i)=>'<i class="'+(i<on?"on":i===on&&fr<1?"now":"")+'"></i>').join("");$("bOf").textContent=usd(wp===open?open.got:0)+" of "+usd(wp.x.cost);$("bCost").textContent=usd(wp.x.cost);
+      if(build)build.set(ps,ci)}
     $("gGoals").innerHTML=rows.map(r=>'<div class="g-goal"><div><b>'+esc(r.x.name)+'</b><small class="sm">'+esc(r.x.note)+'</small></div><div class="amt"><b>'+usd(r.got)+'</b><small class="sm">of '+usd(r.x.cost)+'</small></div><i class="bar"><u data-w="'+Math.min(100,r.got/r.x.cost*100)+'"></u></i></div>').join("");
     const sh=g.find(x=>x.parts&&x!==(open&&open.x))||g.find(x=>x.parts);if(sh){$("gSheet").innerHTML=sh.parts.map(p=>'<div class="row"><b>'+esc(p.n)+"</b><span>"+usd(p.usd)+"</span></div>").join("");$("gSheetT").textContent=usd(sh.cost)}
     $("gLed").innerHTML=(f.entries||[]).map(e=>'<div class="g-l"><span class="sm">'+esc(e.d)+"</span><span>"+(e.tx?'<a href="https://solscan.io/tx/'+encodeURIComponent(e.tx)+'" target="_blank" rel="noopener">'+esc(e.t)+"</a>":esc(e.t))+"</span><b>"+usd(e.usd)+"</b></div>").join("");
-    requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll("#gGoals u,#bParts u").forEach(u=>u.style.width=u.dataset.w+"%"),300));tick();
+    requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll("#gGoals u").forEach(u=>u.style.width=u.dataset.w+"%"),300));tick();
   }
   let first=true;
   function state(s){
@@ -88,7 +88,7 @@
     T.stage=s.stage+" of "+s.stages.length+", "+s.stages[s.stage-1].n;T.log=(s.log||[]).length;
     $("gBuckets").innerHTML=(s.buckets||[]).map(b=>'<div class="row"><b>'+esc(b.n)+"</b><span>"+usd(b.usd)+'</span><small class="sm">'+esc(b.d)+"</small></div>").join("");
     const bl=s.bill||{};$("wFree").textContent=usd(Math.max(0,(bl.cap||0)-(bl.today||0))*(s.awake?1:0));
-    $("gStages").innerHTML=s.stages.map((x,i)=>'<div class="g-st'+(i+1===s.stage?" on":i+1<s.stage?" done":"")+'"><i>'+(i+1)+"</i><b>"+esc(x.n)+"</b><em>"+(i+1===s.stage?"Now":"")+"</em><span>"+esc(x.d)+"</span></div>").join("");
+    $("gStages").innerHTML=s.stages.map((x,i)=>'<div class="g-st'+(i+1===s.stage?" on":i+1<s.stage?" done":"")+'"><img src="assets/gripp/ic-'+["reads","talks","pays","builds"][i]+'.webp" alt="" /><b>'+esc(x.n)+"</b><em>"+(i+1===s.stage?"Now":"")+"</em><span>"+esc(x.d)+"</span></div>").join("");
     $("gRules").innerHTML=(s.rules||[]).map((r,i)=>'<div class="g-rule"><i>0'+(i+1)+"</i><span>"+esc(r)+"</span></div>").join("");
     const log=(s.log||[]).slice().sort((a,b)=>new Date(a.t)-new Date(b.t)).map(l=>({id:"l"+l.t+l.s,when:stamp(l.t),kind:l.k,text:l.s}));
     say(log,first);first=false;tick();
