@@ -7,7 +7,7 @@
   const num=(n,d)=>Number(n||0).toLocaleString("en-US",{maximumFractionDigits:d});
   const stamp=d=>{d=new Date(d);const today=new Date().toDateString()===d.toDateString();return (today?"":d.toLocaleDateString("en-US",{month:"short",day:"numeric"})+" ")+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})};
   const VERDICT={building:"building it",later:"later",no:"not doing it"};
-  const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const calm=false; /* the page always moves, like the token page */
 
   /* ---- his face: two dot-matrix eyes on the visor. sleep = closed, type = looks at the terminal, listen = wide ---- */
   const face=(function(cv){
