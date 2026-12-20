@@ -109,7 +109,7 @@
 .g-bar i{flex:0 0 calc(var(--w) - 3px);border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-style:normal;color:#071029;min-width:0;overflow:hidden}
 .g-bar i b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:34px;line-height:1}
 .g-bar i span{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;opacity:.8}
-.g-bar i:nth-child(3) b{font-size:20px}.g-bar i:nth-child(3) span{display:none}
+.g-bar i:nth-child(2) b{font-size:24px}.g-bar i:nth-child(3) b{font-size:14px}.g-bar i:nth-child(3) span{display:none}
 .g-bar i:nth-child(1){background:var(--blue-chrome)}.g-bar i:nth-child(2){background:var(--chrome)}.g-bar i:nth-child(3){background:linear-gradient(176deg,#c7cfe2,#8d97b4 50%,#b4bcd4)}
 .g-rule{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(180,196,255,.09);font-size:14px;color:var(--ink);line-height:1.35}
 .g-rule i{font-family:var(--mono);font-style:normal;font-size:11px;color:var(--eye)}
