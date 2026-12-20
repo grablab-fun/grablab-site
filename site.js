@@ -11,7 +11,7 @@
 const I18N = {
   en: {
     _name:"English", _flag:"EN",
-    "nav.home":"Home", "nav.inside":"INSIDE", "nav.fair":"Provably fair", "nav.anatomy":"Anatomy", "nav.rent":"Rent", "nav.participate":"Play", "nav.coin":"Coin",
+    "nav.home":"Home", "nav.inside":"INSIDE", "nav.fair":"Provably fair", "nav.anatomy":"Anatomy", "nav.rent":"Rent", "nav.participate":"Play", "nav.coin":"Coin", "nav.gripp":"Gripp",
     "cta.connect":"CONNECT WALLET",
     "foot.tagline":"The first claw machine that can't cheat you,<br>and every capsule is a coin.",
     "foot.explore":"Explore", "foot.projects":"Projects", "foot.connect":"Connect",
@@ -83,6 +83,7 @@ function navHTML(){
       ${link("rent.html","nav.rent","rent")}
       ${link("participate.html","nav.participate","participate")}
       ${link("token.html","nav.coin","token")}
+      ${link("gripp.html","nav.gripp","gripp")}
     </nav>
     <div class="nav-right">
       <span class="flipwrap"><button class="cta btn-flip" id="connectBtn"><span class="f" data-i18n="cta.connect">${t("cta.connect")}</span><span class="k" aria-hidden="true"><img src="assets/wallets/phantom.png" alt="" /><img src="assets/wallets/solflare.png" alt="" /><img src="assets/wallets/backpack.png" alt="" /><img src="assets/wallets/metamask.png" alt="" /><img src="assets/wallets/okx.png" alt="" /></span></button></span>
@@ -100,6 +101,7 @@ function navHTML(){
         <div class="mm-li">${link("rent.html","nav.rent","rent")}</div>
         <div class="mm-li">${link("participate.html","nav.participate","participate")}</div>
         <div class="mm-li">${link("token.html","nav.coin","token")}</div>
+        <div class="mm-li">${link("gripp.html","nav.gripp","gripp")}</div>
       </nav>
       <button class="mm-cta" id="connectBtnM" data-i18n="cta.connect">${t("cta.connect")}</button>
       <button type="button" class="nav-bell mm-bell" data-notify><img src="assets/sub/n-bell.webp" alt="" /><span>Notifications</span></button>
@@ -122,6 +124,7 @@ function footHTML(){
       <a href="provably-fair.html" data-i18n="foot.fair">${t("foot.fair")}</a>
       <a href="rent.html#formats" data-i18n="foot.formats">${t("foot.formats")}</a>
       <a href="token.html" data-i18n="foot.coin">${t("foot.coin")}</a>
+      <a href="gripp.html">Gripp</a>
       <a href="whitepaper.html" data-i18n="foot.whitepaper">${t("foot.whitepaper")}</a>
     </div>
     <div class="foot-col">

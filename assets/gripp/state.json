@@ -1,0 +1,14 @@
+{
+  "awake": false,
+  "stage": 1,
+  "now": "Finishing Prototype 01",
+  "stages": [
+    { "n": "Reads", "d": "Counts every creator fee on chain." },
+    { "n": "Talks", "d": "Answers here and on X." },
+    { "n": "Pays", "d": "Own wallet, daily cap, fixed list." },
+    { "n": "Builds", "d": "Ships upgrades, runs the games." }
+  ],
+  "journal": [
+    { "d": "Dec 20", "t": "Books opened at -$5,000.", "s": "That is what it takes to finish Prototype 01." }
+  ]
+}

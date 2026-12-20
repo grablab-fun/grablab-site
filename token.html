@@ -148,36 +148,11 @@ body[data-page="token"] .callout h2 .hl{background:var(--blue-chrome);-webkit-ba
 .tk-row p{margin:0;color:var(--ink-2);font-size:13.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tk-row .lg{display:flex;justify-content:center}
 .tk-row .lg img{width:30px;height:30px;object-fit:contain;border-radius:8px}
-/* the build fund: creator fees against what the machines cost */
-.tk-fund{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;max-width:1100px;margin:0 auto;align-items:stretch}
-.tk-fund-main{padding:26px 26px 20px;border-radius:24px;display:flex;flex-direction:column;gap:10px}
-.tk-fund-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#9cc0ff}
-.tk-fund-n{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(64px,8vw,116px);line-height:.95;letter-spacing:.005em;font-variant-numeric:tabular-nums;background:var(--blue-chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tk-fund-s{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
-.tk-fund-track{position:relative;height:14px;margin:26px 0 6px;border-radius:999px;background:rgba(180,196,255,.1)}
-.tk-fund-track i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;background:var(--blue-bar);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
-.tk-fund-track img{position:absolute;right:-6px;bottom:-4px;height:74px;width:auto;filter:drop-shadow(0 12px 18px rgba(0,0,0,.6)) drop-shadow(0 0 22px rgba(59,123,255,.3))}
-.tk-fund-ends{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
-.tk-fund-main .tk-read{margin-top:auto}
-.tk-goals{display:flex;flex-direction:column;gap:10px}
-.tk-goal{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 16px;padding:16px 20px 18px;border-radius:16px}
-.tk-goal b{display:block;font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(22px,2vw,28px);line-height:1;letter-spacing:.01em;color:var(--ink)}
-.tk-goal small{display:block;margin-top:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
-.tk-goal .amt{text-align:right}
-.tk-goal .amt b{font-variant-numeric:tabular-nums;background:var(--blue-chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tk-goal .bar{grid-column:1/-1;position:relative;height:6px;margin-top:8px;border-radius:999px;background:rgba(180,196,255,.1);overflow:hidden}
-.tk-goal .bar u{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--blue-bar);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
-.tk-goal.done{border-color:rgba(125,176,255,.55)}
-.tk-bar-f i:nth-child(3){animation:none;background:linear-gradient(176deg,#c7cfe2,#8d97b4 50%,#b4bcd4)}
-.tk-bar-f i:nth-child(3)::before,.tk-bar-f i:nth-child(3)::after{display:none}
-.tk-led{max-width:1040px;margin:18px auto 0;padding:20px 24px 14px;border-radius:20px}
-.tk-led-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px;font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#9cc0ff}
-.tk-led-h em{font-style:normal;font-size:9.5px;letter-spacing:.16em;color:var(--ink-3)}
-.tk-led-r{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:12px 0;border-top:1px solid rgba(180,196,255,.1);font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--ink-2)}
-.tk-led-r span:first-child{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
-.tk-led-r b{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
-.tk-led-r a{color:#9cc0ff}
-.tk-led-e{padding:12px 0 6px;border-top:1px solid rgba(180,196,255,.1);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+/* the build fund: one card that opens Gripp's dashboard */
+.tk-gripp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(16px,2.4vw,30px);max-width:1040px;margin:0 auto;padding:clamp(18px,2.4vw,28px);border-radius:24px;color:inherit}
+.tk-gripp img{width:clamp(84px,9vw,128px);height:auto;aspect-ratio:1;border-radius:20px;object-fit:cover}
+.tk-fund-k{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#9cc0ff;margin-bottom:8px}
+.tk-fund-n{display:block;font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(52px,7vw,104px);line-height:.95;font-variant-numeric:tabular-nums;background:var(--blue-chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* the close */
 .tk-out{max-width:280px;margin:0 auto 6px}
 .tk-final{margin-bottom:26px}
@@ -191,9 +166,8 @@ body[data-page="token"] .callout h2 .hl{background:var(--blue-chrome);-webkit-ba
 @media (max-width:1120px){.tk-mk .tk-mk-coin{right:-8px}.tk-sup{grid-template-columns:1fr}.tk-grid{max-width:560px;width:100%;margin:0 auto}}
 @media (max-width:860px){
   .tk-hero{width:min(78vw,360px)}
-  .tk-legend,.tk-why,.tk-hold,.tk-how,.tk-sup,.tk-fund{grid-template-columns:1fr}
-  .tk-fund-track img{height:58px}.tk-led-r{grid-template-columns:76px minmax(0,1fr) auto;gap:10px}
-  .tk-bar-f i:nth-child(3) span{display:none}
+  .tk-legend,.tk-why,.tk-hold,.tk-how,.tk-sup{grid-template-columns:1fr}
+  .tk-gripp{grid-template-columns:auto minmax(0,1fr)}.tk-gripp .btn{grid-column:1/-1;justify-content:center}
   .tk-step+.tk-step{border-left:0;border-top:1px solid rgba(180,196,255,.1)}
   .tk-step{opacity:1}
   .tk-mk .tk-mk-coin{right:18px;top:12px;width:52px}
@@ -321,30 +295,15 @@ body[data-page="token"] .callout h2 .hl{background:var(--blue-chrome);-webkit-ba
     </div>
   </section>
 
-  <!-- THE BUILD FUND -->
+  <!-- THE BUILD FUND: the full dashboard lives on gripp.html -->
   <section class="blk" id="fund">
     <div class="blk-in">
-      <div class="sh c"><span class="k reveal">The build fund</span><h2 class="reveal d1">Trading fees<br class="mbr"> <span class="hl">build machines.</span></h2><p class="reveal d2">The creator fee from every trade, counted in public</p></div>
-      <div class="tk-fund">
-        <div class="tk-fund-main glass reveal">
-          <span class="tk-fund-k">Fund balance</span>
-          <b class="tk-fund-n" id="fdBal">-$5,000</b>
-          <span class="tk-fund-s" id="fdSub">What Prototype 01 cost us to build</span>
-          <div class="tk-fund-track"><i id="fdFill"></i><img src="assets/bench/machine-mini.webp" alt="Prototype 01" /></div>
-          <div class="tk-fund-ends"><span id="fdFrom">-$5,000</span><span>$0, first machine paid</span></div>
-          <div class="tk-read"><div><b id="fdIn">$0</b><span>Fees collected</span></div><em id="fdState">Opens at launch</em></div>
-        </div>
-        <div class="tk-goals" id="fdGoals"></div>
-      </div>
-      <div class="tk-split glass reveal">
-        <span class="tk-split-k">Every creator fee, the same split</span>
-        <div class="tk-bar tk-bar-f"><i style="--w:70%"><b>70%</b><span>Builds machines</span></i><i style="--w:20%"><b>20%</b><span>Buys the coin</span></i><i style="--w:10%"><b>10%</b><span>Free grabs</span></i></div>
-      </div>
-      <div class="tk-led glass reveal">
-        <div class="tk-led-h"><span>Every payment</span><em>Kept by the Grablab agent</em></div>
-        <div id="fdLed"></div>
-        <div class="tk-led-e">Fees, buys and orders land here, each with its transaction</div>
-      </div>
+      <div class="sh c"><span class="k reveal">The build fund</span><h2 class="reveal d1">Trading fees<br class="mbr"> <span class="hl">build machines.</span></h2><p class="reveal d2">Counted in public by Gripp, our agent</p></div>
+      <a class="tk-gripp glass glass-hover reveal" href="gripp.html">
+        <img src="assets/gripp/gripp-av.webp?v=1" alt="Gripp" />
+        <div><span class="tk-fund-k">Fund balance</span><b class="tk-fund-n" id="fdBal">-$5,000</b></div>
+        <span class="btn btn-primary">Open Gripp's dashboard</span>
+      </a>
     </div>
   </section>
 
@@ -375,29 +334,13 @@ body[data-page="token"] .callout h2 .hl{background:var(--blue-chrome);-webkit-ba
   </section>
 </main>
 <footer id="site-footer"></footer>
-<script src="site.js?v=kq182"></script>
+<script src="site.js?v=kq183"></script>
 <script src="consent.js?v=9d"></script>
 <script src="sub.js?v=x7"></script>
 <script src="notify.js?v=7" defer></script>
 <script>
-/* the build fund: creator fees against machine costs. Data in assets/tk/fund.json, kept by the agent. */
-(function(){
-  const $=id=>document.getElementById(id),usd=n=>(n<0?"-":"")+"$"+Math.abs(Math.round(n)).toLocaleString("en-US");
-  const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  function draw(f){
-    const share=(f.collected_usd||0)*(f.split.machines/100),g=f.goals||[],first=g[0]?g[0].cost:0;
-    let left=share,spent=0;const rows=g.map(x=>{const got=Math.max(0,Math.min(left,x.cost));left-=got;if(got>=x.cost)spent+=x.cost;return {x,got}});
-    const open=rows.find(r=>r.got<r.x.cost)||rows[rows.length-1],bal=open?open.got-open.x.cost:0;
-    $("fdBal").textContent=usd(share-first<0?share-first:bal);$("fdFrom").textContent=usd(-first);
-    $("fdIn").textContent=usd(f.collected_usd||0);$("fdState").textContent=f.live?"Live from chain":"Opens at launch";
-    if(share>=first)$("fdSub").textContent="Still to collect for "+open.x.name;
-    $("fdGoals").innerHTML=rows.map(r=>`<div class="tk-goal glass${r.got>=r.x.cost?" done":""}"><div><b>${esc(r.x.name)}</b><small>${esc(r.x.note)}</small></div><div class="amt"><b>${usd(r.got)}</b><small>of ${usd(r.x.cost)}</small></div><i class="bar"><u data-w="${Math.min(100,r.got/r.x.cost*100)}"></u></i></div>`).join("");
-    $("fdLed").innerHTML=(f.entries||[]).map(e=>`<div class="tk-led-r"><span>${esc(e.d)}</span><span>${e.tx?`<a href="https://solscan.io/tx/${encodeURIComponent(e.tx)}" target="_blank" rel="noopener">${esc(e.t)}</a>`:esc(e.t)}</span><b>${usd(e.usd)}</b></div>`).join("");
-    const go=()=>{$("fdFill").style.width=Math.min(100,first?share/first*100:0)+"%";document.querySelectorAll("#fdGoals u").forEach(u=>u.style.width=u.dataset.w+"%")};
-    if("IntersectionObserver" in window){const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go()}},{threshold:.2});io.observe($("fund"))}else go();
-  }
-  fetch("assets/tk/fund.json?v=1").then(r=>r.json()).then(draw).catch(()=>{});
-})();
+/* the build fund: balance from the same file Gripp's dashboard reads */
+fetch("assets/gripp/fund.json?v=3").then(r=>r.json()).then(f=>{const s=(f.collected_usd||0)*(f.split.machines/100);let l=s,o=null;for(const g of f.goals){if(l<g.cost){o=g;break}l-=g.cost}const n=o?l-o.cost:0;document.getElementById("fdBal").textContent=(n<0?"-":"")+"$"+Math.abs(Math.round(n)).toLocaleString("en-US")}).catch(()=>{});
 </script>
 <script>
 /* the stream: coins flow from the people who pay, into the coin, out to where it goes. Canvas over the SVG, same 1000x520 space. */
