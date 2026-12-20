@@ -538,3 +538,9 @@ html.lite .page-atmosphere{transform:none!important;filter:none!important}
 .ap-foot a:hover,.ap-foot button:hover{color:var(--ink)}
 .ap-foot a:focus-visible,.ap-foot button:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.acct-pop{transition:none}}
+
+/* Play sits apart from the menu, next to the wallet: the one thing a visitor came to do */
+.nav a.cta-play{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#0a0c16;box-shadow:0 6px 18px rgba(243,244,251,.14);text-transform:uppercase;letter-spacing:.08em;text-decoration:none}
+.nav a.cta-play::before{content:"";width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.nav a.cta-play.on{box-shadow:0 0 0 2px #7db0ff,0 6px 18px rgba(59,123,255,.4)}
+@media (max-width:420px){.nav a.cta-play{padding:10px 13px}}

@@ -11,12 +11,12 @@
 const I18N = {
   en: {
     _name:"English", _flag:"EN",
-    "nav.home":"Home", "nav.inside":"INSIDE", "nav.fair":"Provably fair", "nav.anatomy":"Anatomy", "nav.rent":"Rent", "nav.participate":"Play", "nav.coin":"Coin", "nav.gripp":"Gripp",
+    "nav.home":"Home", "nav.inside":"INSIDE", "nav.fair":"Provably fair", "nav.anatomy":"Anatomy", "nav.rent":"Rent", "nav.participate":"Play", "nav.coin":"Token", "nav.gripp":"Gripp",
     "cta.connect":"CONNECT WALLET",
     "foot.tagline":"The first claw machine that can't cheat you,<br>and every capsule is a coin.",
     "foot.explore":"Explore", "foot.projects":"Projects", "foot.connect":"Connect",
     "foot.inside":"Inside the machine", "foot.fair":"Provably fair", "foot.rent":"Rent the claw",
-    "foot.participate":"Play", "foot.formats":"Formats", "foot.coin":"The coin", "foot.whitepaper":"Whitepaper", "foot.book":"Book a launch night",
+    "foot.participate":"Play", "foot.formats":"Formats", "foot.coin":"The token", "foot.whitepaper":"Whitepaper", "foot.book":"Book a launch night",
     "wallet.title":"Connect a wallet", "wallet.side":"Connect a wallet to check eligibility and grab live.",
     "wallet.secured":"Secured by Privy", "wallet.new":"New to wallets?", "wallet.get":"Get Phantom ↗",
   },
@@ -78,14 +78,13 @@ function navHTML(){
     </div>
     <nav class="isl nav-links">
       ${link("index.html","nav.home","home")}
-      ${link("provably-fair.html","nav.fair","fair")}
       ${link("anatomy.html","nav.anatomy","anatomy")}
       ${link("rent.html","nav.rent","rent")}
-      ${link("participate.html","nav.participate","participate")}
       ${link("token.html","nav.coin","token")}
       ${link("gripp.html","nav.gripp","gripp")}
     </nav>
     <div class="nav-right">
+      <a class="cta cta-play${document.body.dataset.page==="participate"?" on":""}" href="participate.html" data-i18n="nav.participate">${t("nav.participate")}</a>
       <span class="flipwrap"><button class="cta btn-flip" id="connectBtn"><span class="f" data-i18n="cta.connect">${t("cta.connect")}</span><span class="k" aria-hidden="true"><img src="assets/wallets/phantom.png" alt="" /><img src="assets/wallets/solflare.png" alt="" /><img src="assets/wallets/backpack.png" alt="" /><img src="assets/wallets/metamask.png" alt="" /><img src="assets/wallets/okx.png" alt="" /></span></button></span>
       <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><span class="bt"><span>Menu</span><span>Close</span></span><svg class="bi" viewBox="0 0 16 16" aria-hidden="true"><path d="M7.33 16V0h1.34v16z"/><path d="M16 8.67H0V7.33h16z"/></svg></button>
     </div>

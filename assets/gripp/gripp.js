@@ -8,20 +8,26 @@
 
   const ago=iso=>{const m=Math.max(1,Math.round((Date.now()-new Date(iso))/60000));return m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" d ago"};
   const num=(n,d)=>Number(n||0).toLocaleString("en-US",{maximumFractionDigits:d});
+  const build=window.GrippBuild&&$("bCv")?GrippBuild.mount($("bCv")):null;
   function fund(f){
     if(!f)return;
-    const share=(f.collected_usd||0)*(f.split.machines/100),g=f.goals||[],first=g[0]?g[0].cost:0;
+    const share=(f.collected_usd||0)*(f.split.machines/100),g=f.goals||[];
     let left=share;const rows=g.map(x=>{const got=Math.max(0,Math.min(left,x.cost));left-=got;return {x,got}});
     const open=rows.find(r=>r.got<r.x.cost)||rows[rows.length-1];
     const paid=rows.reduce((n,r)=>n+(r.got>=r.x.cost?(r.x.units||1):0),0),all=rows.reduce((n,r)=>n+(r.x.units||1),0);
-    $("gBal").textContent=usd(open?open.got-open.x.cost:0);$("gFrom").textContent=usd(-first);
-    $("gIn").textContent=$("sFee").textContent=usd(f.collected_usd||0);$("gState").textContent=f.live?"Live from chain":"Opens at launch";
+    $("gBal").textContent=usd(open?open.x.cost-open.got:0);$("bPct").textContent=Math.floor(open?open.got/open.x.cost*100:100)+"%";
+    $("gIn").textContent=$("sFee").textContent=usd(f.collected_usd||0);$("gState").textContent=f.live?"Live":"At launch";
     $("sMach").textContent=paid+" of "+all;$("gMachK").textContent=paid+" of "+all+" paid";
-    if(share>=first&&open)$("gSub").textContent="Still to collect for "+open.x.name;
+    /* the open machine, part by part: fees fill the parts in order */
+    const withParts=open&&open.x.parts?open:rows.find(r=>r.x.parts);
+    if(withParts){let l=withParts===open?open.got:0;const ps=withParts.x.parts.map(p=>{const got=Math.max(0,Math.min(l,p.usd));l-=got;return {n:p.n,usd:p.usd,k:p.k,f:got/p.usd}});
+      const ci=ps.findIndex(p=>p.f<1);$("bName").textContent=withParts.x.name;$("bOwned").textContent=ps.filter(p=>p.f>=1).length+" of "+ps.length+" paid";$("bSave").textContent=ci<0?"All paid":ps[ci].n;
+      $("bParts").innerHTML=ps.map((p,i)=>`<div class="g-part${p.f>=1?" paid":i===ci?" cur":""}" data-i="${i}"><b>${esc(p.n)}</b><span>${p.f>=1?"Paid":usd(p.usd)}</span><i><u data-w="${p.f*100}"></u></i></div>`).join("");
+      if(build){build.set(ps,ci);$("bParts").onmouseover=e=>{const r=e.target.closest(".g-part");build.hover(r?ps[r.dataset.i].k:null)};$("bParts").onmouseleave=()=>build.hover(null)}}
     $("gGoals").innerHTML=rows.map(r=>`<div class="g-goal"><div><b>${esc(r.x.name)}</b><small class="sm">${esc(r.x.note)}</small></div><div class="amt"><b class="chrome">${usd(r.got)}</b><small class="sm">of ${usd(r.x.cost)}</small></div><i class="bar"><u data-w="${Math.min(100,r.got/r.x.cost*100)}"></u></i></div>`).join("");
-    const sh=g.find(x=>x.parts);if(sh){$("gSheet").innerHTML=sh.parts.map(p=>`<div class="row"><b>${esc(p[0])}</b><span>${usd(p[1])}</span></div>`).join("");$("gSheetT").textContent=usd(sh.cost)}
+    const sh=g.find(x=>x.parts&&x!==(open&&open.x))||g.find(x=>x.parts);if(sh){$("gSheet").innerHTML=sh.parts.map(p=>`<div class="row"><b>${esc(p.n)}</b><span>${usd(p.usd)}</span></div>`).join("");$("gSheetT").textContent=usd(sh.cost)}
     $("gLed").innerHTML=(f.entries||[]).map(e=>`<div class="g-l"><span class="sm">${esc(e.d)}</span><span>${e.tx?`<a href="https://solscan.io/tx/${encodeURIComponent(e.tx)}" target="_blank" rel="noopener">${esc(e.t)}</a>`:esc(e.t)}</span><b>${usd(e.usd)}</b></div>`).join("");
-    requestAnimationFrame(()=>setTimeout(()=>{$("gFill").style.width=Math.min(100,first?share/first*100:0)+"%";document.querySelectorAll("#gGoals u").forEach(u=>u.style.width=u.dataset.w+"%")},300));
+    requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll("#gGoals u,#bParts u").forEach(u=>u.style.width=u.dataset.w+"%"),300));
   }
   function state(s){
     if(!s)return;
@@ -59,5 +65,5 @@
     else msg.textContent=r&&r.s===429?"Three messages in ten minutes is the limit.":"Did not send. Try again in a minute.";
   });
 
-  get("assets/gripp/fund.json?v=4").then(fund);get("assets/gripp/state.json?v=3").then(state).then(feed);
+  get("assets/gripp/fund.json?v=5").then(fund);get("assets/gripp/state.json?v=3").then(state).then(feed);
 })();

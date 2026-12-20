@@ -11,37 +11,109 @@
     {
       "name": "Prototype 01",
       "cost": 5000,
-      "note": "In the build. Fees finish it."
+      "note": "In the build. Fees finish it.",
+      "parts": [
+        {
+          "n": "Frame and cabinet",
+          "usd": 900,
+          "k": [
+            "frame"
+          ]
+        },
+        {
+          "n": "Gantry and motors",
+          "usd": 700,
+          "k": [
+            "gantry"
+          ]
+        },
+        {
+          "n": "Claw and hoist",
+          "usd": 450,
+          "k": [
+            "claw"
+          ]
+        },
+        {
+          "n": "Brain and cameras",
+          "usd": 500,
+          "k": [
+            "brain"
+          ]
+        },
+        {
+          "n": "On-chain validation system",
+          "usd": 650,
+          "k": [
+            "val"
+          ]
+        },
+        {
+          "n": "Capsules and prize path",
+          "usd": 300,
+          "k": [
+            "caps"
+          ]
+        },
+        {
+          "n": "Assembly and wiring",
+          "usd": 700,
+          "k": [
+            "wiring"
+          ]
+        },
+        {
+          "n": "Development and testing",
+          "usd": 800,
+          "k": [
+            "dev"
+          ]
+        }
+      ]
     },
     {
       "name": "Machine 02",
       "cost": 2000,
       "note": "Factory cabinet, our validation system.",
       "parts": [
-        [
-          "Factory cabinet, delivered",
-          1115
-        ],
-        [
-          "On-chain validation system",
-          385
-        ],
-        [
-          "Integration and wiring",
-          250
-        ],
-        [
-          "Branding",
-          55
-        ],
-        [
-          "Capsules",
-          5
-        ],
-        [
-          "Margin",
-          190
-        ]
+        {
+          "n": "Factory cabinet, delivered",
+          "usd": 1115,
+          "k": [
+            "frame",
+            "gantry",
+            "claw"
+          ]
+        },
+        {
+          "n": "On-chain validation system",
+          "usd": 385,
+          "k": [
+            "val",
+            "brain"
+          ]
+        },
+        {
+          "n": "Integration and wiring",
+          "usd": 250,
+          "k": [
+            "wiring"
+          ]
+        },
+        {
+          "n": "Branding and capsules",
+          "usd": 60,
+          "k": [
+            "caps"
+          ]
+        },
+        {
+          "n": "Margin",
+          "usd": 190,
+          "k": [
+            "dev"
+          ]
+        }
       ]
     },
     {
