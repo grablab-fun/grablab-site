@@ -13,12 +13,13 @@
 .row>b{font-weight:700;color:var(--ink);font-size:14.5px}.row>span{font-family:var(--mono);font-size:12.5px;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
 .row>small{grid-column:1/-1}
 /* ticker */
-.gd-tick{display:flex;overflow:hidden;border-bottom:1px solid var(--ln);white-space:nowrap}
-.gd-tick div{display:flex;flex:none;animation:gdTick 46s linear infinite}
-.gd-tick:hover div{animation-play-state:paused}
-.gd-tick span{padding:11px 26px;border-right:1px solid var(--ln);font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
-.gd-tick span b{font-weight:500;color:var(--ink);margin-left:8px}
-@keyframes gdTick{to{transform:translateX(-100%)}}
+.gd-tick{border-bottom:1px solid var(--ln)}
+.gd-tick div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.gd-tick div+div{display:none}
+.gd-tick span{display:flex;flex-direction:column;gap:9px;padding:16px 20px 18px;min-width:0;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+.gd-tick span+span{border-left:1px solid var(--ln)}
+.gd-tick span b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(20px,1.7vw,30px);line-height:1;letter-spacing:.02em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.gd-tick span:first-child b{color:var(--eye)}
 /* the three bays */
 .gd-top{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);min-height:min(720px,calc(100vh - 190px))}
 .gd-top>*+*{border-left:1px solid var(--ln)}
@@ -145,17 +146,14 @@
   .g-tabs .sm,.lb em{display:none}.g-him .lb em{display:block}
   .g-stats b{font-size:20px}.g-stats div{padding:12px 12px 14px}.g-stats{margin:0 -20px}
   .cell{padding:16px}
-  .gd-tick span{padding:10px 16px}
 }
-/* phone: no marquee, four fixed figures */
+/* tablet: three by two. phone: four figures, two by two */
+@media (max-width:1180px){.gd-tick div{grid-template-columns:repeat(3,minmax(0,1fr))}.gd-tick span:nth-child(4){border-left:0}.gd-tick span:nth-child(n+4){border-top:1px solid var(--ln)}}
 @media (max-width:760px){
-  .gd-tick{display:block}
-  .gd-tick div{animation:none;display:grid;grid-template-columns:1fr 1fr}
-  .gd-tick div+div{display:none}
-  .gd-tick span{display:flex;flex-direction:column;gap:7px;padding:13px 16px;border-right:0;border-bottom:1px solid var(--ln);white-space:normal;font-size:9.5px}
-  .gd-tick span:nth-child(odd){border-right:1px solid var(--ln)}
-  .gd-tick span:nth-child(n+3){border-bottom:0}
+  .gd-tick div{grid-template-columns:1fr 1fr}
+  .gd-tick span{padding:13px 16px;gap:7px;font-size:9.5px;border-left:0!important;border-top:0!important}
+  .gd-tick span:nth-child(even){border-left:1px solid var(--ln)!important}
+  .gd-tick span:nth-child(n+3){border-top:1px solid var(--ln)!important}
   .gd-tick span:nth-child(n+5){display:none}
-  .gd-tick span b{margin-left:0;font-size:14px;letter-spacing:.06em}
+  .gd-tick span b{font-size:20px}
 }
-@media (prefers-reduced-motion:reduce){.gd-tick div{animation:none}}

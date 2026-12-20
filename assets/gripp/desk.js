@@ -61,7 +61,7 @@
 
   /* ---- the books ---- */
   const build=window.GrippBuild&&$("bCv")?GrippBuild.mount($("bCv")):null;const T={};
-  function tick(){const h=[["Fees to date",T.fee],["Still needed",T.need],["Machines paid",T.mach],["Stage",T.stage],["Wallet",T.sol],["Dollars",T.usdc],["Saving for",T.save],["Log entries",T.log],["Inbox",T.inbox]].filter(x=>x[1]!=null).map(x=>"<span>"+x[0]+"<b>"+esc(x[1])+"</b></span>").join("");$("gTick").innerHTML=h+h;$("gTick2").innerHTML=h+h}
+  function tick(){$("gTick").innerHTML=[["Fees to date",T.fee],["Still needed",T.need],["Machines paid",T.mach],["Stage",T.stage],["Saving for",T.save],["His wallet",T.sol==null?null:T.sol+" + "+T.usdc]].filter(x=>x[1]!=null).map(x=>"<span>"+x[0]+"<b>"+esc(x[1])+"</b></span>").join("")}
   function fund(f){
     if(!f)return;
     const share=(f.collected_usd||0)*(f.split.machines/100),g=f.goals||[];
