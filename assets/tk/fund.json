@@ -1,0 +1,14 @@
+{
+  "live": false,
+  "updated": null,
+  "collected_usd": 0,
+  "split": { "machines": 70, "buyback": 20, "rewards": 10 },
+  "goals": [
+    { "name": "Prototype 01", "cost": 5000, "note": "Built and paid by us." },
+    { "name": "Machine 02", "cost": 2000, "note": "Factory cabinet, our validation system." },
+    { "name": "Machines 03 to 12", "cost": 16500, "note": "Ten at a time, $1,650 each." }
+  ],
+  "entries": [
+    { "d": "Dec 2026", "t": "Prototype 01 built", "usd": -5000, "tx": null }
+  ]
+}
