@@ -61,7 +61,14 @@
 
   /* ---- the books ---- */
   const build=window.GrippBuild&&$("bCv")?GrippBuild.mount($("bCv")):null;const T={};
-  function tick(){$("gTick").innerHTML=[["Fees to date",T.fee],["Still needed",T.need],["Machines paid",T.mach],["Stage",T.stage],["Saving for",T.save],["His wallet",T.sol==null?null:T.sol+" + "+T.usdc]].filter(x=>x[1]!=null).map(x=>"<span>"+x[0]+"<b>"+esc(x[1])+"</b></span>").join("")}
+  /* status line: one fact at a time, typed, with a running clock */
+  let facts=[],fi=0,ft=null;
+  function tick(){facts=[["Fees to date",T.fee],["Still needed",T.need],["Machines paid",T.mach],["Stage",T.stage],["Saving for",T.save],["His wallet",T.sol==null?null:T.sol+" + "+T.usdc]].filter(x=>x[1]!=null);
+    if(calm){$("gTick").innerHTML=facts.slice(0,3).map(x=>"<em>"+x[0]+"</em><b>"+esc(x[1])+"</b>").join("<u></u>");return}
+    if(!ft&&facts.length){show();ft=setInterval(show,3400)}}
+  function show(){const f=facts[fi++%facts.length],el=$("gTick"),v=String(f[1]);el.innerHTML="<em>"+f[0]+"</em><b></b>";const b=el.lastChild;let n=0;const t=setInterval(()=>{b.textContent=v.slice(0,++n);if(n>=v.length)clearInterval(t)},38)}
+  (function clock(){const el=$("gClock");if(!el)return;const M=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"],z=n=>String(n).padStart(2,"0");
+    const go=()=>{const d=new Date();el.textContent=z(d.getUTCDate())+" "+M[d.getUTCMonth()]+" "+z(d.getUTCHours())+":"+z(d.getUTCMinutes())+":"+z(d.getUTCSeconds())+" UTC"};go();setInterval(go,1000)})();
   function fund(f){
     if(!f)return;
     const share=(f.collected_usd||0)*(f.split.machines/100),g=f.goals||[];

@@ -137,6 +137,7 @@ function footHTML(){
       <a href="https://t.me/grablabfun" target="_blank" rel="noopener">Telegram</a>
       <a href="https://machine.fun" target="_blank" rel="noopener">machine.fun</a>
       <a href="https://peaq.xyz" target="_blank" rel="noopener">peaq</a>
+      <a href="https://github.com/grablab-fun" target="_blank" rel="noopener">GitHub</a>
       <a href="mailto:contact@grablab.fun">contact@grablab.fun</a>
     </div>
   </div>

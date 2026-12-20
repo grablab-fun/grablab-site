@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="styles.css?v=nv14" />
 <link rel="stylesheet" href="pages.css?v=u28" />
 <link rel="stylesheet" href="sub.css?v=d17" />
-<link rel="stylesheet" href="assets/gripp/desk.css?v=11" />
+<link rel="stylesheet" href="assets/gripp/desk.css?v=13" />
 
 </head>
 <body data-page="gripp">
@@ -37,7 +37,7 @@
   <section class="gd">
     <div class="gd-frame">
 
-      <div class="gd-tick"><div id="gTick"></div></div>
+      <div class="gd-tick"><span class="gt-l"><i></i>Live ledger</span><span class="gt-m" id="gTick" aria-live="off"></span><span class="gt-r" id="gClock"></span></div>
 
       <div class="gd-top">
 
@@ -87,18 +87,17 @@
         <div class="g-end-grid">
           <div class="g-ec"><i>01</i><b>Sources the parts</b><span>I keep the parts list for every machine.</span><span>I compare suppliers and place the order.</span></div>
           <div class="g-ec"><i>02</i><b>Automates the work</b><span>Every repeat job becomes a flow I run.</span><span>Payouts, shipping, reports and alerts.</span></div>
-          <div class="g-ec"><i>03</i><b>Hosts launch nights</b><span>I plan each night and set its prizes.</span><span>I run it live and close the books after.</span></div>
+          <div class="g-ec"><i>03</i><b>Hosts launch nights</b><span>I plan a launch night and set its prizes.</span><span>I run it live and close the books after.</span></div>
           <div class="g-ec"><i>04</i><b>Cuts the costs</b><span>I track what each machine costs to run.</span><span>I move the spend to where it earns more plays.</span></div>
         </div>
         <div class="g-end-mach">
           <span class="lb">05, runs the machine live<em>Camera, claw, capsules</em></span>
-          <canvas id="gLive" aria-hidden="true"></canvas>
           <div class="g-end-live">
             <div><b>Stocks</b><span>The machine refills itself.</span></div>
-            <div><b>Checks</b><span>Every capsule holds the right prize.</span></div>
-            <div><b>Reloads</b><span>A won capsule goes back in with a new NFC config and a new prize.</span></div>
+            <div><b>Checks</b><span>Every capsule has the right prize.</span></div>
+            <div><b>Reloads</b><span>A new NFC config, a new prize.</span></div>
             <div><b>Watches</b><span>I read the camera all day.</span></div>
-            <div><b>Resets</b><span>When capsules drift too far apart, I pause play and push them back to the middle.</span></div>
+            <div><b>Resets</b><span>I pause play and push them back.</span></div>
           </div>
         </div>
       </div>
@@ -108,7 +107,7 @@
             <span class="lb">His wallet<em>What he has to spend</em></span>
             <div class="g-coins">
               <div><span class="sm"><img src="assets/chains/solana-mark.svg" alt="" />SOL</span><b class="an chrome" id="wSol">0</b></div>
-              <div><span class="sm">USDC</span><b class="an chrome" id="wUsd">0</b></div>
+              <div><span class="sm"><img src="assets/chains/usdc.png" alt="" />USDC</span><b class="an chrome" id="wUsd">0</b></div>
             </div>
             <div id="gBuckets"></div>
             <div class="tot"><span class="sm">Free to spend today</span><b class="an chrome" id="wFree">$0</b></div>
@@ -149,12 +148,12 @@
   </section>
 </main>
 <footer id="site-footer"></footer>
-<script src="site.js?v=kq186"></script>
+<script src="site.js?v=kq187"></script>
 <script src="consent.js?v=9d"></script>
 <script src="sub.js?v=x7"></script>
 <script src="notify.js?v=7" defer></script>
 <script src="assets/gripp/build.js?v=4"></script>
-<script src="assets/gripp/desk.js?v=7"></script>
-<script src="assets/gripp/live.js?v=1"></script>
+<script src="assets/gripp/desk.js?v=8"></script>
+<script src="assets/gripp/live.js?v=2"></script>
 </body>
 </html>
