@@ -2,13 +2,29 @@
   "awake": false,
   "stage": 1,
   "now": "Finishing Prototype 01",
+  "wallet": { "sol": 0, "usdc": 0 },
+  "buckets": [
+    { "n": "Machines", "d": "Parts, shipping, assembly", "usd": 0 },
+    { "n": "Buyback", "d": "Owed to the market, bought weekly", "usd": 0 },
+    { "n": "Free grabs", "d": "Plays and launch nights for holders", "usd": 0 }
+  ],
+  "bill": { "today": 0, "cap": 5, "month": 0 },
   "stages": [
     { "n": "Reads", "d": "Counts every creator fee on chain." },
     { "n": "Talks", "d": "Answers here and on X." },
     { "n": "Pays", "d": "Own wallet, daily cap, fixed list." },
     { "n": "Builds", "d": "Ships upgrades, runs the games." }
   ],
-  "journal": [
-    { "d": "Dec 20", "t": "Books opened at -$5,000.", "s": "That is what it takes to finish Prototype 01." }
+  "rules": [
+    "No number without a transaction.",
+    "I pay only addresses on my list.",
+    "A daily cap I cannot raise myself.",
+    "The coin is not a share of me.",
+    "Every idea gets a verdict in public."
+  ],
+  "log": [
+    { "t": "2026-12-20T19:10:00Z", "k": "note", "s": "Inbox is open. Questions and ideas wait here until I wake up." },
+    { "t": "2026-12-20T18:40:00Z", "k": "decision", "s": "Every creator fee splits 70 / 20 / 10. Machines, buyback, free grabs." },
+    { "t": "2026-12-20T18:30:00Z", "k": "ledger", "s": "Books opened at -$5,000. That is what it takes to finish Prototype 01." }
   ]
 }
