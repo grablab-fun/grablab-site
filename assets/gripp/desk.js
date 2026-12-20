@@ -61,12 +61,11 @@
 
   /* ---- the books ---- */
   const build=window.GrippBuild&&$("bCv")?GrippBuild.mount($("bCv")):null;const T={};
-  /* status line: one fact at a time, typed, with a running clock */
-  let facts=[],fi=0,ft=null;
-  function tick(){facts=[["Fees to date",T.fee],["Still needed",T.need],["Machines paid",T.mach],["Stage",T.stage],["Saving for",T.save],["His wallet",T.sol==null?null:T.sol+" + "+T.usdc]].filter(x=>x[1]!=null);
-    if(calm){$("gTick").innerHTML=facts.slice(0,3).map(x=>"<em>"+x[0]+"</em><b>"+esc(x[1])+"</b>").join("<u></u>");return}
-    if(!ft&&facts.length){show();ft=setInterval(show,3400)}}
-  function show(){const f=facts[fi++%facts.length],el=$("gTick"),v=String(f[1]);el.innerHTML="<em>"+f[0]+"</em><b></b>";const b=el.lastChild;let n=0;const t=setInterval(()=>{b.textContent=v.slice(0,++n);if(n>=v.length)clearInterval(t)},38)}
+  /* the journey: one leg per machine goal, filled by the fees, and the place Gripp is headed */
+  function tick(){const rows=T.rows||[];if(!rows.length)return;const ci=rows.findIndex(r=>r.got<r.x.cost);
+    $("gTick").innerHTML=rows.map((r,i)=>{const f=Math.min(100,r.got/r.x.cost*100),st=f>=100?"done":i===ci?"now":"";
+      return '<span class="gt-s '+st+'"><em>'+esc(r.x.name)+'</em><b>'+(f>=100?"Paid":i===ci?usd(r.x.cost-r.got)+" to go":usd(r.x.cost))+'</b><i><u style="width:'+f+'%"></u></i></span>'}).join("")
+      +'<span class="gt-s end'+(ci<0?" now":"")+'"><em>Gripp runs it all</em><b>The goal</b><i><u></u></i></span>'}
   (function clock(){const el=$("gClock");if(!el)return;const M=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"],z=n=>String(n).padStart(2,"0");
     const go=()=>{const d=new Date();el.textContent=z(d.getUTCDate())+" "+M[d.getUTCMonth()]+" "+z(d.getUTCHours())+":"+z(d.getUTCMinutes())+":"+z(d.getUTCSeconds())+" UTC"};go();setInterval(go,1000)})();
   function fund(f){
@@ -76,7 +75,7 @@
     const open=rows.find(r=>r.got<r.x.cost)||rows[rows.length-1];
     const paid=rows.reduce((n,r)=>n+(r.got>=r.x.cost?(r.x.units||1):0),0),all=rows.reduce((n,r)=>n+(r.x.units||1),0);
     T.need=$("gBal").textContent=usd(open?open.x.cost-open.got:0);$("bPct").textContent=Math.floor(open?open.got/open.x.cost*100:100)+"%";
-    T.fee=$("gIn").textContent=usd(f.collected_usd||0);T.mach=paid+" of "+all;$("gMachK").textContent=paid+" of "+all+" paid";
+    T.fee=$("gIn").textContent=usd(f.collected_usd||0);T.mach=paid+" of "+all;T.rows=rows;$("gMachK").textContent=paid+" of "+all+" paid";
     const wp=open&&open.x.parts?open:rows.find(r=>r.x.parts);
     if(wp){let l=wp===open?open.got:0;const ps=wp.x.parts.map(p=>{const got=Math.max(0,Math.min(l,p.usd));l-=got;return {n:p.n,usd:p.usd,k:p.k,f:got/p.usd}});
       const ci=ps.findIndex(p=>p.f<1),fr=wp===open?open.got/wp.x.cost:0,N=20,on=Math.floor(fr*N);$("bName").textContent=wp.x.name;$("bOwned").textContent=fr>=1?"Paid":"Loading";T.save=wp.x.name;
