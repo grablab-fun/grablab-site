@@ -147,4 +147,15 @@
   .cell{padding:16px}
   .gd-tick span{padding:10px 16px}
 }
+/* phone: no marquee, four fixed figures */
+@media (max-width:760px){
+  .gd-tick{display:block}
+  .gd-tick div{animation:none;display:grid;grid-template-columns:1fr 1fr}
+  .gd-tick div+div{display:none}
+  .gd-tick span{display:flex;flex-direction:column;gap:7px;padding:13px 16px;border-right:0;border-bottom:1px solid var(--ln);white-space:normal;font-size:9.5px}
+  .gd-tick span:nth-child(odd){border-right:1px solid var(--ln)}
+  .gd-tick span:nth-child(n+3){border-bottom:0}
+  .gd-tick span:nth-child(n+5){display:none}
+  .gd-tick span b{margin-left:0;font-size:14px;letter-spacing:.06em}
+}
 @media (prefers-reduced-motion:reduce){.gd-tick div{animation:none}}

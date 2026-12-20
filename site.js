@@ -100,7 +100,7 @@ function navHTML(){
         <div class="mm-li">${link("token.html","nav.coin","token")}</div>
         <div class="mm-li">${link("gripp.html","nav.gripp","gripp")}</div>
       </nav>
-      <a class="mm-play" href="participate.html"><span class="sm">The machine</span><b data-i18n="nav.participate">${t("nav.participate")}</b></a>
+      <a class="mm-play" href="participate.html"><span><span class="sm">Grab a capsule</span><b data-i18n="nav.participate">${t("nav.participate")}</b></span><i aria-hidden="true"></i></a>
       <button class="mm-cta" id="connectBtnM" data-i18n="cta.connect">${t("cta.connect")}</button>
       <button type="button" class="nav-bell mm-bell" data-notify><img src="assets/sub/n-bell.webp" alt="" /><span>Notifications</span></button>
     </div>
