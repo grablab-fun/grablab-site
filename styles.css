@@ -544,3 +544,12 @@ html.lite .page-atmosphere{transform:none!important;filter:none!important}
 .nav a.cta-play::before{content:"";width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
 .nav a.cta-play.on{box-shadow:0 0 0 2px #7db0ff,0 6px 18px rgba(59,123,255,.4)}
 @media (max-width:420px){.nav a.cta-play{padding:10px 13px}}
+/* on a phone Play leaves the bar and gets its own block in the menu, apart from the page links */
+@media (max-width:900px){.nav a.cta-play{display:none}}
+.mm-play{position:relative;z-index:1;align-self:stretch;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 22px;margin-top:6px;border-radius:20px;background:var(--ink);color:#0a0c16;text-decoration:none;opacity:0;transform:translateY(30px);transition:opacity .5s .55s,transform .6s cubic-bezier(.65,.01,.05,.99) .55s}
+.mm-play::before{content:"";position:absolute;left:0;right:0;top:-14px;height:1px;background:rgba(180,196,255,.18)}
+.mm-play .sm{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#4a5378}
+.mm-play b{display:inline-flex;align-items:center;gap:12px;font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:30px;line-height:1;letter-spacing:.02em}
+.mm-play b::after{content:"";width:0;height:0;border-left:14px solid currentColor;border-top:9px solid transparent;border-bottom:9px solid transparent}
+body.menu-open .mm-play{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.mm-play{transition:none}}

@@ -30,7 +30,7 @@ window.GrippBuild=(function(){
   const cells=Object.keys(G).map(s=>{const p=s.split(",");return {x:+p[0],y:+p[1],k:G[s]}});
 
   function mount(cv){
-    const ctx=cv.getContext("2d");let lit={},part={},cur=null,hov=null,t0=performance.now(),cs=8,ox=0,oy=0,vis=true;
+    const ctx=cv.getContext("2d");let lit={},part={},cur=null,hov=null,t0=performance.now(),cs=8,ox=0,oy=0,vis=false;
     const order={};cells.forEach(c=>{(order[c.k]=order[c.k]||[]).push(c)});Object.values(order).forEach(a=>a.sort((a,b)=>b.y-a.y||a.x-b.x));
     function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);cs=Math.floor(Math.min(cv.width/W,cv.height/H));ox=Math.round((cv.width-cs*W)/2);oy=Math.round((cv.height-cs*H)/2)}
     const chrome=y=>{const u=y/H,a=[214,228,255],b=[59,123,255],c=[236,242,255],m=u<.5?u*2:(u-.5)*2,[p,q]=u<.5?[a,b]:[b,c];return `rgb(${p.map((v,i)=>Math.round(v+(q[i]-v)*m)).join(",")})`};
@@ -51,7 +51,7 @@ window.GrippBuild=(function(){
       requestAnimationFrame(frame);
     }
     size();addEventListener("resize",size);
-    if("IntersectionObserver" in window)new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
+    if("IntersectionObserver" in window)new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!vis)t0=performance.now();vis=v}).observe(cv);
     requestAnimationFrame(frame);
     return {
       /* parts: [{k:[groups], f: 0..1 paid share}], current: index of the part being saved for */

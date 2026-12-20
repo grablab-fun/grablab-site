@@ -95,13 +95,12 @@ function navHTML(){
       <i class="mm-layer"></i><i class="mm-layer"></i><i class="mm-layer"></i>
       <nav class="mm-links">
         <div class="mm-li">${link("index.html","nav.home","home")}</div>
-        <div class="mm-li">${link("provably-fair.html","nav.fair","fair")}</div>
         <div class="mm-li">${link("anatomy.html","nav.anatomy","anatomy")}</div>
         <div class="mm-li">${link("rent.html","nav.rent","rent")}</div>
-        <div class="mm-li">${link("participate.html","nav.participate","participate")}</div>
         <div class="mm-li">${link("token.html","nav.coin","token")}</div>
         <div class="mm-li">${link("gripp.html","nav.gripp","gripp")}</div>
       </nav>
+      <a class="mm-play" href="participate.html"><span class="sm">The machine</span><b data-i18n="nav.participate">${t("nav.participate")}</b></a>
       <button class="mm-cta" id="connectBtnM" data-i18n="cta.connect">${t("cta.connect")}</button>
       <button type="button" class="nav-bell mm-bell" data-notify><img src="assets/sub/n-bell.webp" alt="" /><span>Notifications</span></button>
     </div>
