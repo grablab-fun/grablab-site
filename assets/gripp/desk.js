@@ -88,7 +88,6 @@
     T.stage=s.stage+" of "+s.stages.length+", "+s.stages[s.stage-1].n;T.log=(s.log||[]).length;
     $("gBuckets").innerHTML=(s.buckets||[]).map(b=>'<div class="row"><b>'+esc(b.n)+"</b><span>"+usd(b.usd)+'</span><small class="sm">'+esc(b.d)+"</small></div>").join("");
     const bl=s.bill||{};$("wFree").textContent=usd(Math.max(0,(bl.cap||0)-(bl.today||0))*(s.awake?1:0));
-    $("bToday").textContent=usd(bl.today||0);$("bCap").textContent="Today, of a "+usd(bl.cap||0)+" daily cap";$("bMonth").textContent=usd(bl.month||0);$("bFill").style.width=Math.min(100,bl.cap?(bl.today||0)/bl.cap*100:0)+"%";
     $("gStages").innerHTML=s.stages.map((x,i)=>'<div class="g-st'+(i+1===s.stage?" on":i+1<s.stage?" done":"")+'"><i>'+(i+1)+"</i><b>"+esc(x.n)+"</b><em>"+(i+1===s.stage?"Now":"")+"</em><span>"+esc(x.d)+"</span></div>").join("");
     $("gRules").innerHTML=(s.rules||[]).map((r,i)=>'<div class="g-rule"><i>0'+(i+1)+"</i><span>"+esc(r)+"</span></div>").join("");
     const log=(s.log||[]).slice().sort((a,b)=>new Date(a.t)-new Date(b.t)).map(l=>({id:"l"+l.t+l.s,when:stamp(l.t),kind:l.k,text:l.s}));
