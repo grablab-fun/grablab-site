@@ -116,6 +116,7 @@
 @keyframes tkAsh{0%,55%{opacity:0}80%,92%{opacity:1}100%{opacity:0}}
 /* scenes */
 .wp-sec .tk-bar{margin:22px 0 8px}
+.tk-bar.fees i:nth-child(3){animation:none}.tk-bar.fees i:nth-child(3)::before,.tk-bar.fees i:nth-child(3)::after{display:none}.tk-bar.fees i:nth-child(n+2) span{display:none}
 .wp-coinrow{display:flex;flex-direction:column;align-items:center;gap:10px}
 .wp-coin{order:-1;width:150px;height:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.6)) drop-shadow(0 0 36px rgba(59,123,255,.35));animation:wpFloat 5.2s ease-in-out infinite}
 @keyframes wpFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(3deg)}}
@@ -164,7 +165,7 @@
     <span class="k reveal">Whitepaper</span>
     <h1 class="reveal d1">The claw that <span class="hl">can't cheat you.</span></h1>
     <p class="reveal d2">How Grablab works, why it exists, how the machines buy back one coin, and where the machines go next.</p>
-    <div class="wp-meta reveal d3"><span class="on">November 2026</span><span>Built on<img src="assets/brand/partners/machinefun-white.svg" alt="" />machine.fun and<img class="pq" src="assets/brand/partners/peaq-white.svg" alt="peaq" /></span></div>
+    <div class="wp-meta reveal d3"><span class="on">December 2026</span><span>Built on<img src="assets/brand/partners/machinefun-white.svg" alt="" />machine.fun and<img class="pq" src="assets/brand/partners/peaq-white.svg" alt="peaq" /></span></div>
   </div>
 
   <div class="wp-body">
@@ -182,7 +183,7 @@
       <a href="#allocation"><i>09</i>Allocation</a>
       <a href="#flow"><i>10</i>Value flow</a>
       <a href="#scheme"><i>11</i>The grand scheme</a>
-      <a href="#autonomy"><i>12</i>Toward autonomy</a>
+      <a href="#autonomy"><i>12</i>Gripp and autonomy</a>
       <a href="#roadmap"><i>13</i>Roadmap</a>
       <a href="#investors"><i>14</i>For investors</a>
       <a href="#legal"><i>15</i>Disclaimer</a>
@@ -198,6 +199,7 @@
         <p>Every play leaves five public proofs: the prizes were sealed, the grip was promised, the machine signed what happened, the win was checked twice, and the payout moved.</p>
         <p>Plays, rents and sponsored capsules are paid in USDC.<br>Half of what Grablab keeps runs the machines.<br>The other half buys the coin back on the market every week: part of it is burned, part returns to holders as plays and prizes.</p>
         <p>This paper describes the product, the machine, the business, the coin and the long plan: a network of machines that sign for themselves, earn for themselves and, step by step, run themselves.</p>
+        <p>The coin's creator fees are counted in public by Gripp, our agent.<br>He keeps the books today and is built to run the project tomorrow.</p>
       </section>
 
       <section class="wp-sec" id="premise">
@@ -301,7 +303,7 @@
           <div class="wp-card glass"><span class="big">16,000</span><p>Plays a month with ten machines.</p></div>
         </div>
         <h3>The survival rule</h3>
-        <p>The first machine and twelve months of software, hosting and one technician must be covered by creator fees and rented nights, without selling a single locked token.<br>If even the worst case is not covered, we run one machine, not a fleet.</p>
+        <p>The first machine and twelve months of software, hosting and one technician must be covered by rented nights and by the machine share of the creator fees, without selling a single locked token.<br>If even the worst case is not covered, we run one machine, not a fleet.</p>
       </section>
 
       <section class="wp-sec" id="coin">
@@ -329,7 +331,7 @@
             <tr><td>Supply</td><td>1,000,000,000. Fixed. No mint after launch.</td></tr>
             <tr><td>Bonding curve</td><td>75% of supply is sold on the curve.</td></tr>
             <tr><td>Graduation</td><td>25% of supply plus the SOL raised goes to a Raydium pool. That pool is the market after the curve.</td></tr>
-            <tr><td>Trading fee</td><td>1.5%, of which 0.5% is the creator fee that funds operations.</td></tr>
+            <tr><td>Trading fee</td><td>1.5%, of which 0.5% is the creator fee. Gripp counts it in public and it builds machines.</td></tr>
             <tr><td>Market maker</td><td>No token loans. Ignition and the platform's liquidity management only.</td></tr>
           </tbody>
         </table></div>
@@ -385,7 +387,16 @@
         </div>
         <p>On paid plays in rented nights, the project's share goes out first.<br>What stays with Grablab splits as above.</p>
         <h3>Buyback</h3>
-        <p>Every week, the 50% set aside buys the coin on Jupiter, automatically, in equal published amounts.<br>60% of what is bought goes to the holder pool, 40% is burned.<br>Every transaction is public.<br>Once the month's bills are paid, half of the creator fee can join the buyback.</p>
+        <p>Every week, the 50% set aside buys the coin on Jupiter, automatically, in equal published amounts.<br>60% of what is bought goes to the holder pool, 40% is burned.<br>Every transaction is public.</p>
+        <h3>Creator fees</h3>
+        <p>The creator fee from trading is a second, separate stream.<br>It never mixes with machine revenue and it has its own public ledger, kept by Gripp.<br>The ledger opens at minus $5,000: what it takes to finish Prototype 01.<br>Every fee that comes in is split the same way.</p>
+        <div class="tk-bar fees"><i style="--w:70%"><b>70%</b><span>Builds machines</span></i><i style="--w:20%"><b>20%</b><span>Buys the coin</span></i><i style="--w:10%"><b>10%</b><span>Free grabs</span></i></div>
+        <div class="wp-grid n3">
+          <div class="wp-card glass"><span class="big">70%</span><h4>Builds the next machine</h4><p>Prototype 01 first, then Machine 02, then ten more.<br>Parts, shipping and assembly.</p></div>
+          <div class="wp-card glass"><span class="big">20%</span><h4>Buys the coin on the market</h4><p>Added to the weekly buyback.<br>Every transaction is public.</p></div>
+          <div class="wp-card glass"><span class="big">10%</span><h4>Free grabs for holders</h4><p>Plays and launch nights paid for holders.<br>No schedule is announced in advance.</p></div>
+        </div>
+        <p>Every number on <a href="gripp.html">Gripp's dashboard</a> links to its transaction.<br>No number without one.</p>
         <h3>Why hold it</h3>
         <div class="wp-grid n3">
           <div class="wp-card glass"><span class="t">Demand</span><h4>Every week is a buy</h4><p>More machines, more revenue, more buys.</p></div>
@@ -416,9 +427,27 @@
       </section>
 
       <section class="wp-sec" id="autonomy">
-        <span class="n">12 Toward autonomy</span>
+        <span class="n">12 Gripp and autonomy</span>
         <h2>The machine learns to run itself.</h2>
         <p>Today a technician fills the machine, watches the stream and fixes what breaks.<br>The long plan is a machine that needs a person less every month.<br>Each step below is announced on its own, when it works on a real machine, not before.</p>
+        <h3>Gripp, the agent</h3>
+        <p>Gripp is the agent that grows into that job.<br>He is a small robot that is a claw, with his own page, his own wallet and his own rules.<br>Anyone with a connected wallet can ask him a question or give him an idea, and every answer is public.<br>He moves through four stages, and each one is switched on in public.</p>
+        <div class="wp-grid n4">
+          <div class="wp-card glass"><span class="t">Stage 1</span><h4>Reads</h4><p>Counts every creator fee on chain.<br>Keeps the public ledger.</p></div>
+          <div class="wp-card glass"><span class="t">Stage 2</span><h4>Talks</h4><p>Answers on his page and on X.<br>Every idea gets a verdict in public.</p></div>
+          <div class="wp-card glass"><span class="t">Stage 3</span><h4>Pays</h4><p>Pays from his own wallet.<br>Only to a fixed list of addresses, under a daily cap he cannot raise.</p></div>
+          <div class="wp-card glass"><span class="t">Stage 4</span><h4>Builds</h4><p>Orders parts, ships upgrades and runs the games.</p></div>
+        </div>
+        <h3>Where Gripp ends up</h3>
+        <p>The end state is a project no human has to operate.<br>None of this is built yet.</p>
+        <div class="wp-grid n4">
+          <div class="wp-card glass"><span class="t">01</span><h4>Sources the parts</h4><p>Keeps the parts list for every machine.<br>Compares suppliers and places the order.</p></div>
+          <div class="wp-card glass"><span class="t">02</span><h4>Automates the work</h4><p>Every repeat job becomes a flow he runs.<br>Payouts, shipping, reports and alerts.</p></div>
+          <div class="wp-card glass"><span class="t">03</span><h4>Hosts launch nights</h4><p>Plans each night and sets its prizes.<br>Runs it live and closes the books after.</p></div>
+          <div class="wp-card glass"><span class="t">04</span><h4>Cuts the costs</h4><p>Tracks what each machine costs to run.<br>Moves the spend to where it earns more plays.</p></div>
+        </div>
+        <p>And he runs the machine live.<br>The machine refills itself.<br>Every capsule holds the right prize.<br>A won capsule goes back in with a new NFC config and a new prize.<br>He reads the camera, and when capsules drift too far apart he pauses play and pushes them back to the middle.</p>
+        <h3>The upgrades on the machine</h3>
         <div class="wp-grid n6">
           <div class="wp-card glass"><span class="t">Upgrade <span class="wp-tag soon">Announced later</span></span><h4>An AI referee</h4><p>Vision models watch both cameras and confirm the drop next to the beam and the tag.<br>A third witness, signed like the others.</p></div>
           <div class="wp-card glass"><span class="t">Upgrade <span class="wp-tag soon">Announced later</span></span><h4>Self-calibrating grip</h4><p>The machine measures its own grip before every night and corrects drift.<br>The promise on-chain always matches the claw.</p></div>
@@ -437,9 +466,9 @@
         <div class="wp-steps">
           <div class="wp-step glass"><div><h4>Now: Prototype 01 plays <span class="wp-tag">In progress</span></h4><p>Parts final, wiring delivered, physics twin running.<br>Site, wallet, simulator and community live.</p></div></div>
           <div class="wp-step glass"><div><h4>Stage 2: First launch night</h4><p>One tenant, airdrop mode, mainnet escrow, public report.</p></div></div>
-          <div class="wp-step glass"><div><h4>Stage 3: The coin and prizes beyond tokens</h4><p>Launch on machine.fun.<br>Tokenized stocks, mint nights, merch.<br>Legal review for paid modes.</p></div></div>
+          <div class="wp-step glass"><div><h4>Stage 3: The coin and prizes beyond tokens</h4><p>Launch on machine.fun.<br>Gripp wakes up and opens the books.<br>Tokenized stocks, mint nights, merch.<br>Legal review for paid modes.</p></div></div>
           <div class="wp-step glass"><div><h4>Stage 4: More machines</h4><p>Second unit, conference units, seasons.<br>Ignition proceeds fund the fleet.</p></div></div>
-          <div class="wp-step glass"><div><h4>Stage 5: Autonomy</h4><p>The AI upgrades, one announcement at a time.</p></div></div>
+          <div class="wp-step glass"><div><h4>Stage 5: Autonomy</h4><p>The AI upgrades, one announcement at a time.<br>Gripp takes over one job at a time.</p></div></div>
         </div>
         <p>On board: machine.fun, peaq, CodecFlow, Privy, Jupiter, Streamflow.<br>Dates are set stage by stage and announced to the community first.</p>
       </section>
@@ -460,7 +489,7 @@
         <h3>What we commit to</h3>
         <div class="wp-grid n4 wp-list">
           <div class="wp-card glass wp-li"><span class="t">01</span><p>Every team wallet public, every lock on Streamflow, every Ignition level published.</p></div>
-          <div class="wp-card glass wp-li"><span class="t">02</span><p>Weekly buybacks and burns in USDC, with public transactions.</p></div>
+          <div class="wp-card glass wp-li"><span class="t">02</span><p>Weekly buybacks and burns in USDC, with public transactions.<br>Every creator fee on Gripp's public ledger.</p></div>
           <div class="wp-card glass wp-li"><span class="t">03</span><p>A public report after every night.</p></div>
           <div class="wp-card glass wp-li"><span class="t">04</span><p>No token loans, no presale, no promised yield.</p></div>
         </div>
