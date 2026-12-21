@@ -59,7 +59,7 @@
     c.save();const g=c.createLinearGradient(48,40,180,136);g.addColorStop(0,"rgba(111,227,255,.22)");g.addColorStop(1,"rgba(111,227,255,.02)");c.fillStyle=g;c.beginPath();c.moveTo(50,28);c.lineTo(84,137);c.lineTo(246,137);c.closePath();c.fill();c.restore();
     line(c,70,137,250,137);[4,5,6,0,1,2,3].forEach(k=>cap(c,T[k][0],T[k][1],r,i>k||u<.6&&0?1:i>k?1:.25,a));
     if(CAM.complete&&CAM.naturalWidth){c.save();c.translate(60,6);c.scale(-1,1);c.drawImage(CAM,0,0,50,50);c.restore()}
-    c.fillStyle=CY;c.globalAlpha=a*(.4+.6*(Math.sin(t*5)>0));c.beginPath();c.arc(76,14,3,0,TAU);c.fill();c.globalAlpha=a;tx(c,"LIVE",84,14.5,8,MONO,"#9cc0ff","left",1.6);
+    
     if(i>=0&&i<7){const [x,y]=T[i],b=r+4,q=6;c.save();c.strokeStyle=CY;c.lineWidth=1.8;[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([dx,dy])=>{c.beginPath();c.moveTo(x+dx*b,y+dy*(b-q));c.lineTo(x+dx*b,y+dy*b);c.lineTo(x+dx*(b-q),y+dy*b);c.stroke()});c.restore()}
     if(i>=7)tx(c,"ALL IN PLACE",250,14.5,9,MONO,INK,"right",1.6)},
   /* resets: play pauses, the capsules that drifted apart are pushed back to the middle */

@@ -44,7 +44,7 @@
   })($("gFace"));
 
   /* ---- the terminal: every entry is typed, one after the other ---- */
-  const out=$("gOut"),seen=new Set(),queue=[];let typing=false,idleEl=null,idleText="asleep until launch";
+  const out=$("gOut"),seen=new Set(),queue=[];let typing=false,idleEl=null,idleText="watching the chain";
   const bottom=()=>{out.scrollTop=out.scrollHeight};
   function line(e,instant){
     const d=document.createElement("div");d.className="ln "+(e.cls||"");
@@ -126,6 +126,6 @@
     else msg.textContent=r&&r.s===429?"Three messages in ten minutes is the limit.":"Did not send. Try again in a minute.";
   });
 
-  const load=()=>Promise.all([get("assets/gripp/fund.json?t="+Date.now()).then(fund),get("assets/gripp/state.json?t="+Date.now()).then(state)]).then(feed);
+  const load=()=>Promise.all([Promise.all([get("assets/gripp/fund.json?t="+Date.now()),get("/api/v1/gripp/ledger")]).then(([f,l])=>{if(f&&l&&l.ok){f.collected_usd=l.collected_usd;f.live=!!l.counting;f.updated=l.updated?new Date(l.updated*1000).toISOString():f.updated}fund(f)}),get("assets/gripp/state.json?t="+Date.now()).then(state)]).then(feed);
   load();setInterval(()=>{if(!document.hidden)load()},20000);
 })();
