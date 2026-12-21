@@ -70,7 +70,7 @@
     const go=()=>{const d=new Date();el.textContent=z(d.getUTCDate())+" "+M[d.getUTCMonth()]+" "+z(d.getUTCHours())+":"+z(d.getUTCMinutes())+":"+z(d.getUTCSeconds())+" UTC"};go();setInterval(go,1000)})();
   function fund(f){
     if(!f)return;
-    const share=(f.collected_usd||0)*(f.split.machines/100),g=f.goals||[];
+    const g=f.goals||[],c=f.collected_usd||0,p1=g[0]?g[0].cost:0,share=Math.min(c,p1)+Math.max(0,c-p1)*(f.split.machines/100); /* Prototype 01 takes every fee in full, the split starts after it */
     let left=share;const rows=g.map(x=>{const got=Math.max(0,Math.min(left,x.cost));left-=got;return {x,got}});
     const open=rows.find(r=>r.got<r.x.cost)||rows[rows.length-1];
     const paid=rows.reduce((n,r)=>n+(r.got>=r.x.cost?(r.x.units||1):0),0),all=rows.reduce((n,r)=>n+(r.x.units||1),0);

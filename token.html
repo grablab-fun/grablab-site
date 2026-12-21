@@ -341,7 +341,7 @@ body[data-page="token"] .callout h2 .hl{background:var(--blue-chrome);-webkit-ba
 <script src="notify.js?v=7" defer></script>
 <script>
 /* the build fund: balance from the same file Gripp's dashboard reads */
-fetch("assets/gripp/fund.json?v=3").then(r=>r.json()).then(f=>{const s=(f.collected_usd||0)*(f.split.machines/100);let l=s,o=null;for(const g of f.goals){if(l<g.cost){o=g;break}l-=g.cost}const n=o?l-o.cost:0;document.getElementById("fdBal").textContent=(n<0?"-":"")+"$"+Math.abs(Math.round(n)).toLocaleString("en-US")}).catch(()=>{});
+fetch("assets/gripp/fund.json?v=3").then(r=>r.json()).then(f=>{const c=f.collected_usd||0,p1=f.goals[0].cost,s=Math.min(c,p1)+Math.max(0,c-p1)*(f.split.machines/100);let l=s,o=null;for(const g of f.goals){if(l<g.cost){o=g;break}l-=g.cost}const n=o?l-o.cost:0;document.getElementById("fdBal").textContent=(n<0?"-":"")+"$"+Math.abs(Math.round(n)).toLocaleString("en-US")}).catch(()=>{});
 </script>
 <script>
 /* the stream: coins flow from the people who pay, into the coin, out to where it goes. Canvas over the SVG, same 1000x520 space. */
