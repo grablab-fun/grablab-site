@@ -1,5 +1,5 @@
 /* Token page: every scene is a small canvas loop. Only visible scenes run. Launch values live in TK. */
-const TK={ca:"",buy:"account.html#swap",machine:"https://machine.fun/",chart:ca=>`https://dexscreener.com/solana/${ca}?embed=1&theme=dark&trades=0&info=0`};
+const TK={ca:"ETqr8344WGCjYUXn4Zcu9GwsLJCPgjj4tRywuqU3mfun",buy:"https://machine.fun/",machine:"https://machine.fun/",chart:ca=>`https://dexscreener.com/solana/${ca}?embed=1&theme=dark&trades=0&info=0`};
 (function(){
 const TAU=Math.PI*2,clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=x=>x*x*(3-2*x),seg=(t,a,b)=>ease(clamp((t-a)/(b-a)));
 const MONO="ui-monospace,SFMono-Regular,Menlo,monospace",ANT="Anton,Impact,sans-serif",SAT="Satoshi,system-ui,sans-serif";
