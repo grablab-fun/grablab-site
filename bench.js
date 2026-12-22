@@ -1,7 +1,7 @@
 /* Workbench: one part of Prototype 01 at a time, built in code at real size (mm), on a dark ESD mat under a soft studio light.
    The claw is the same build the anatomy page uses (anatomy-metal.js); the Pi and the stepper are modelled here from their datasheets. */
 import * as THREE from "./assets/vendor/three.module.min.js";
-import { buildMachine } from "./anatomy-metal.js?v=39";
+import { buildMachine } from "./anatomy-metal.js?v=40";
 import { loadMachine } from "./machine-scene.js?v=2";
 
 const cv = document.getElementById("bench");
@@ -300,7 +300,7 @@ async function buildClaw(one){
   const mat = (part, k, o, p) => { const key = part + "|" + k; if (!cache.has(key)){ const m = p ? phys(o) : std(o); if (m.color && m.color.getHSL({ h:0, s:0, l:0 }).l < .06 && !m.metalness){ m.color.setHex(0x2b2d34); m.roughness = Math.min(m.roughness, .5); }   // black print reads as a dark grey under the studio light
       m.userData.base = { opacity:m.opacity, ei:m.emissiveIntensity || 0 }; cache.set(key, m); } return cache.get(key); };
   const M = buildMachine(THREE, { mat, onFont:cb => (document.fonts ? document.fonts.ready : Promise.resolve()).then(cb), scene:await loadMachine() });
-  const claw = M.parts.claw; claw.traverse(o => { if (o.name === "claw_line" || o.name === "claw_coil_cable") o.visible = false; if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+  const claw = M.parts.claw; claw.traverse(o => { if (o.name === "claw_line" || o.name === "claw_coil_cable" || /^sleeve_/.test(o.name)) o.visible = false; if (o.isMesh) o.castShadow = o.receiveShadow = true; });
   if (one){
     let rig; claw.traverse(o => { if (o.userData.clawRig) rig = o.userData.clawRig; });
     rig.arms.forEach((a, k) => { a.visible = k === 0; }); rig.links.forEach((l, k) => { l.mesh.visible = k === 0; });

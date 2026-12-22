@@ -582,14 +582,32 @@ export function buildMachine(THREE, api){
   /* start open, as it waits over the capsules */
   cRig.set(.55);
   /* coil cable: tied to a body wall 30 below the clamps, then up beside the line to the Wago on the carriage */
-  const CA = Math.PI/3, ccx = LX + .036*Math.cos(CA), ccy = LY + .036*Math.sin(CA), ZT = EYE - .016, coil = [], turns = 28;
+  const CA = Math.PI/3, ccx = LX, ccy = LY, ZT = EYE - .016, coil = [], turns = 28;
   for (const z of [-.016, -.028]){ C(BOX(.003, .012, .003), m("tie", { color:0x0c0c0d, roughness:.6 }), .0155*Math.cos(CA)*1.25, .0155*Math.sin(CA)*1.25, z, "claw_cable_tie", 0, 0, CA); }
   /* the cable starts on the body wall under the two ties (tie radius 19 mm), runs up through them, then bends out to the coil radius */
   { const tr = .0155*1.25, tx = LX + tr*Math.cos(CA), ty = LY + tr*Math.sin(CA);
     coil.push(new THREE.Vector3(tx, ty, CT - .04), new THREE.Vector3(tx, ty, CT - .03), new THREE.Vector3(tx, ty, CT - .014), new THREE.Vector3(tx + (ccx - tx)*.5, ty + (ccy - ty)*.5, CT - .006), new THREE.Vector3(ccx, ccy, CT + .002)); }
-  for (let i = 0; i <= turns*16; i++){ const t = i/(turns*16), a = t*turns*2*Math.PI; coil.push(new THREE.Vector3(ccx + .007*Math.cos(a), ccy + .007*Math.sin(a), CT + .008 + t*(ZT - .03 - (CT + .008)))); }
+  for (let i = 0; i <= turns*16; i++){ const t = i/(turns*16), a = t*turns*2*Math.PI; coil.push(new THREE.Vector3(ccx + .011*Math.cos(a), ccy + .011*Math.sin(a), CT + .008 + t*(ZT - .03 - (CT + .008)))); }
   coil.push(new THREE.Vector3(ccx, ccy, ZT), new THREE.Vector3(ccx + .006, ccy - .004, EYE - .006), new THREE.Vector3(XC - .006, mm(MP.Y_REF - 29), EYE + .0005));
   add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(coil, false, "centripetal"), 1800, .0016, 8), m("coil", { color:0x0e0f12, roughness:.38, metalness:.15 }), 0, 0, 0, 0, 0, 0, "claw_coil_cable");
+
+  /* anti-sway sleeve (hoist update, 2026-12-20): a printed cage hangs from the carriage around the line and the coil cable, with a
+     flared dock at its foot. The claw top seats in the dock when hoisted, so it cannot swing on the way up or during travel.
+     Two faces are solid (they hide the wires from the play camera), two are slotted. A loose disc on the coil top presses the Z switch
+     when the claw docks. Modelled from the build photos: the sizes are estimates, not CAD. */
+  { const sl = () => m("sleeve", { color:0x15161a, roughness:.6, metalness:.05, side:THREE.DoubleSide }), S = .04, T = .003, ZT1 = EYE - .004, ZB = CT + .036, H = ZT1 - ZB, zc = (ZT1 + ZB)/2, e = S/2 - T/2;
+    add(rbox(.062, .062, .004, .004), sl, LX, LY, ZT1 + .002, 0, 0, 0, "sleeve_flange");
+    for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]){ add(BOX(.005, .005, H), sl, LX + sx*(S/2 - .0025), LY + sy*(S/2 - .0025), zc, 0, 0, 0, "sleeve_cage");
+      add(cylZ(.0017, .003, 10), steel, LX + sx*.024, LY + sy*.024, ZT1 + .0045, 0, 0, 0, "sleeve_flange_screw"); }
+    add(BOX(T, S, H), sl, LX + e, LY, zc, 0, 0, 0, "sleeve_cage"); add(BOX(S, T, H), sl, LX, LY + e, zc, 0, 0, 0, "sleeve_cage");                 // solid faces, toward camera 1
+    add(BOX(T, .004, H), sl, LX - e, LY, zc, 0, 0, 0, "sleeve_cage"); add(BOX(.004, T, H), sl, LX, LY - e, zc, 0, 0, 0, "sleeve_cage");           // mullions: two columns of windows
+    const n = Math.round(H/.024);
+    for (let k = 0; k <= n; k++){ const z = ZB + .0025 + k*(H - .005)/n; add(BOX(T, S, .005), sl, LX - e, LY, z, 0, 0, 0, "sleeve_cage"); add(BOX(S, T, .005), sl, LX, LY - e, z, 0, 0, 0, "sleeve_cage"); }
+    add(new THREE.CylinderGeometry(.0255, .0255, .012, 36, 1, true).rotateX(Math.PI/2), sl, LX, LY, ZB - .006, 0, 0, 0, "sleeve_dock");
+    add(new THREE.RingGeometry(.017, .0255, 36), sl, LX, LY, ZB, 0, 0, 0, "sleeve_dock");
+    add(new THREE.CylinderGeometry(.0225, .035, .026, 36, 1, true).rotateX(Math.PI/2), sl, LX, LY, ZB - .025, 0, 0, 0, "sleeve_dock");
+    for (let k = 0; k < 8; k++){ const a = k*Math.PI/4 + Math.PI/8; add(BOX(.0035, .006, .014), sl, LX + .027*Math.cos(a), LY + .027*Math.sin(a), ZB - .007, 0, 0, a, "sleeve_dock_rib"); }
+    add(cylZ(.0145, .003, 28), sl, LX, LY, ZT1 - .03, 0, 0, 0, "sleeve_disc"); }
 
 
   /* =========================================================================================== play camera: webcams on the top tubes */
