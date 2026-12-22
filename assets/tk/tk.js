@@ -1,5 +1,5 @@
 /* Token page: every scene is a small canvas loop. Only visible scenes run. Launch values live in TK. */
-const TK={ca:"ETqr8344WGCjYUXn4Zcu9GwsLJCPgjj4tRywuqU3mfun",buy:"https://machine.fun/",machine:"https://machine.fun/",chart:ca=>`https://dexscreener.com/solana/${ca}?embed=1&theme=dark&trades=0&info=0`};
+const TK={ca:"ETqr8344WGCjYUXn4Zcu9GwsLJCPgjj4tRywuqU3mfun",buy:"https://machine.fun/",machine:"https://machine.fun/",chart:ca=>`https://dexscreener.com/solana/${ca}?embed=1&loadChartSettings=0&trades=0&tabs=0&info=0&chartLeftToolbar=0&chartTheme=dark&theme=dark&chartStyle=1&chartType=usd&interval=15`};
 (function(){
 const TAU=Math.PI*2,clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=x=>x*x*(3-2*x),seg=(t,a,b)=>ease(clamp((t-a)/(b-a)));
 const MONO="ui-monospace,SFMono-Regular,Menlo,monospace",ANT="Anton,Impact,sans-serif",SAT="Satoshi,system-ui,sans-serif";
@@ -211,7 +211,7 @@ mount($("scOutro"),280,240,(c,t)=>{const x=140,y=118,R=86,o=t*.9;glow(c,x,y,118,
 
 /* the market card: live once TK.ca is set */
 const cha=$("mkCa"),btn=$("mkCopy"),buy=$("mkBuy"),lnk=$("mkLink"),ch=$("mkChart");
-if(TK.ca){cha.textContent=TK.ca.slice(0,6)+"..."+TK.ca.slice(-6);btn.hidden=false;btn.onclick=async()=>{try{await navigator.clipboard.writeText(TK.ca);btn.textContent="Copied";setTimeout(()=>btn.textContent="Copy",1400)}catch(e){}};buy.href=TK.buy;buy.textContent="Buy now";buy.classList.remove("off");buy.removeAttribute("aria-disabled");const f=document.createElement("iframe");f.src=TK.chart(TK.ca);f.title="Coin chart";f.loading="lazy";ch.textContent="";ch.appendChild(f)}
+if(TK.ca){cha.textContent=TK.ca.slice(0,6)+"..."+TK.ca.slice(-6);btn.hidden=false;btn.onclick=async()=>{try{await navigator.clipboard.writeText(TK.ca);btn.textContent="Copied";setTimeout(()=>btn.textContent="Copy",1400)}catch(e){}};buy.href=TK.buy;buy.textContent="Buy now";buy.classList.remove("off");buy.removeAttribute("aria-disabled");const f=document.createElement("iframe");f.src=TK.chart(TK.ca);f.title="Coin chart";f.loading="lazy";ch.textContent="";ch.classList.add("live");ch.appendChild(f)}
 else{buy.addEventListener("click",e=>e.preventDefault());mount($("scChart"),520,260,(c,t)=>{const W=520,x0=30,x1=486,yb=222,X=q=>lerp(x0,x1,q),Y=q=>yb-Math.pow(q,2.7)*176,P=7,u=(t%P)/5.6,v=ease(clamp(u)),a=1-seg(t%P,6.3,7);
   for(let i=0;i<4;i++)line(c,x0,yb-i*58,x1,yb-i*58,"rgba(180,196,255,.07)");
   line(c,x0,yb,x1,yb,"rgba(180,196,255,.22)");

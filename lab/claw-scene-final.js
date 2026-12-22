@@ -170,7 +170,8 @@ function buildFinalScene(assetUrl = "grablab-claw-final-mech.asset.json"){
   const S = .79, R = .03;                                        // claw scale vs the tuned v1 claw, capsule radius (60 mm capsules)
   const HUB = .11;                                               // the pivot hub sits 110 mm under the line end, the claw body fills the gap
   const GRAB = FZ + R + .087*S;                                  // claw frame height when the fingertips sit under a capsule
-  const K = 8, TRAVEL = r4(LINE_Z - HUB - GRAB), SEG = r4(TRAVEL/K);
+  const SLV = .15;                                               // anti-sway sleeve under the carriage: the claw top docks at its foot
+  const K = 8, TRAVEL = r4(LINE_Z - SLV - HUB - GRAB), SEG = r4(TRAVEL/K);
   const vel = (lo, hi, d = 60) => ({mode:"velocity", damping:d, forceLimit:80, ctrlrange:[lo, hi]});
   const M = [];
   /* X beam: 2040 with its rail, end plates, X motor, belt, Y blocks and the X drag chain shelf */
@@ -197,13 +198,33 @@ function buildFinalScene(assetUrl = "grablab-claw-final-mech.asset.json"){
     ghost(Bh(.02, .02, .016, -.048, LINE_Y, -.058, "plastic2")), ghost(cyl(.004, .004, [-.048, LINE_Y, -.068], "lens")),
     ghost(Bh(.02, .01, .008, .03, -.06, .043, "pcb_red")), ghost(Bh(.012, .012, .006, .024, LINE_Y - .004, -.03, "plastic2")),
     ghost(BB(-.052, .01, .016, -.04, .045, .044, "plastic2"))];
+  /* anti-sway sleeve (hoist update, 2026-12-20): a printed cage hangs from the carriage around the line and the coil cable, with a
+     flared dock at its foot. The claw top seats in the dock when hoisted. Two faces are solid (toward the cameras), two are slotted.
+     Sizes estimated from the build photos, not CAD. */
+  { const SS = .04, T = .003, ZT = LINE_TOP - .008, ZB = LINE_TOP - SLV + .004, H = ZT - ZB, zc = (ZT + ZB)/2, e = SS/2 - T/2, sl = "claw_k";
+    CAR.push(ghost(Bh(.062, .062, .004, 0, LINE_Y, ZT + .002, sl)));
+    for (const [sx, sy] of [[-1,-1],[1,-1],[-1,1],[1,1]]) CAR.push(ghost(Bh(.005, .005, H, sx*(SS/2 - .0025), LINE_Y + sy*(SS/2 - .0025), zc, sl)));
+    CAR.push(ghost(Bh(T, SS, H, e, LINE_Y, zc, sl)), ghost(Bh(SS, T, H, 0, LINE_Y - e, zc, sl)));                       // solid faces: side camera, front camera
+    CAR.push(ghost(Bh(T, .004, H, -e, LINE_Y, zc, sl)), ghost(Bh(.004, T, H, 0, LINE_Y + e, zc, sl)));                  // mullions on the slotted faces
+    const n = Math.round(H/.024);
+    for (let k = 0; k <= n; k++){ const z = ZB + .0025 + k*(H - .005)/n; CAR.push(ghost(Bh(T, SS, .005, -e, LINE_Y, z, sl)), ghost(Bh(SS, T, .005, 0, LINE_Y + e, z, sl))); }
+    /* dock: a collar, then a flare in three steps, each a ring of thin plates */
+    const ring = (r, z, h) => { for (let k = 0; k < 12; k++){ const a = k*Math.PI/6; CAR.push(ghost(Object.assign(Bh(.0025, 2*r*Math.tan(Math.PI/12) + .0015, h, r*Math.cos(a), LINE_Y + r*Math.sin(a), z, sl), {quat:q([0,0,1], a)}))); } };
+    CAR.push(ghost(Bh(.052, .052, .003, 0, LINE_Y, ZB - .0015, sl)));
+    ring(.0245, ZB - .008, .012); ring(.0265, ZB - .018, .009); ring(.0305, ZB - .0265, .009); ring(.0345, ZB - .035, .009);
+    /* the line and the coil's top stretch, fixed inside the cage, and the loose disc that presses the Z switch */
+    CAR.push(ghost(cyl(.0011, SLV, [0, LINE_Y, LINE_TOP - SLV/2], "dyneema")), ghost(cyl(.0145, .003, [0, LINE_Y, ZT - .03], "claw_k2")));
+    const turns = 10, pts = 8*turns, cr = .011;
+    for (let k = 0; k < pts; k++){ const a0 = 2*Math.PI*k/8, a1 = 2*Math.PI*(k + 1)/8, z0 = LINE_TOP - SLV + SLV*k/pts, z1 = LINE_TOP - SLV + SLV*(k + 1)/pts;
+      const p0 = [cr*Math.cos(a0), LINE_Y + cr*Math.sin(a0), z0], p1 = [cr*Math.cos(a1), LINE_Y + cr*Math.sin(a1), z1], d = [0,1,2].map(i => p1[i] - p0[i]);
+      CAR.push(ghost({type:"capsule", radius:.0021, height:r4(Math.hypot(...d)), pos:[0,1,2].map(i => r4((p0[i] + p1[i])/2)), quat:qz(d), material:"cable"})); } }
   M.push({name:"move_x", relation:{parent:"move_y"}, transform:{pos:[0,0,0]}, gravcomp:1, physics:{type:"rigid", motion:"dynamic", mass:.3},
     joint:{type:"slide", axis:[-1,0,0], range:[-.2465,.198], damping:4, drive:vel(-.12,.12)}, geoms:CAR, collider:{}});
   /* telescoping hoist: each segment carries one stretch of the line and of the blue coil cable */
   const constraint = {};
   for (let s = 1; s <= K; s++){
     const geoms = [ghost(cyl(.0011, SEG, [0, 0, SEG/2], "dyneema"))];
-    const turns = 6, pts = 8*turns, cr = .0078, cx = .02;
+    const turns = 6, pts = 8*turns, cr = .011, cx = 0;                 // the coil runs round the line, inside the sleeve
     for (let k = 0; k < pts; k++){
       const a0 = 2*Math.PI*k/8, a1 = 2*Math.PI*(k + 1)/8, z0 = SEG*k/pts, z1 = SEG*(k + 1)/pts;
       const p0 = [cx + cr*Math.cos(a0), cr*Math.sin(a0), z0], p1 = [cx + cr*Math.cos(a1), cr*Math.sin(a1), z1], d = [0,1,2].map(i => p1[i] - p0[i]);
@@ -226,7 +247,7 @@ function buildFinalScene(assetUrl = "grablab-claw-final-mech.asset.json"){
       /* the coil cable's lower end ties into the hub */
       geoms.push(ghost(cyl(.0035, .01, [.012, 0, -.002], "plastic2", {quat:QY90})));
     }
-    M.push({name:"seg_" + s, relation:{parent:s === 1 ? "move_x" : "seg_" + (s - 1)}, transform:{pos:[0, s === 1 ? LINE_Y : 0, s === 1 ? r4(LINE_TOP) : 0]},
+    M.push({name:"seg_" + s, relation:{parent:s === 1 ? "move_x" : "seg_" + (s - 1)}, transform:{pos:[0, s === 1 ? LINE_Y : 0, s === 1 ? r4(LINE_TOP - SLV) : 0]},
       gravcomp:1, physics:{type:"rigid", motion:"dynamic", mass:s === K ? .03 : .003},
       joint:{type:"slide", axis:[0,0,1], range:[-SEG, 0], damping:.5}, geoms, collider:{}});
     constraint["hoist_" + s] = {type:"equal_joints", joint1:"seg_" + s, joint2:"lift"};
