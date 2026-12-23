@@ -50,9 +50,10 @@
     const d=document.createElement("div");d.className="ln "+(e.cls||"");
     d.innerHTML='<span class="hd">'+esc(e.when)+"<b>"+esc(e.kind)+"</b></span><p></p>";
     if(idleEl)out.insertBefore(d,idleEl);else out.appendChild(d);
-    const p=d.querySelector("p");if(instant){p.textContent=e.text;return Promise.resolve()}
+    const p=d.querySelector("p"),link=()=>{if(!e.url||!/^https:\/\/(github\.com\/grablab-fun\/gripp\/|x\.com\/grippbuilds\/)/.test(e.url))return;const a=document.createElement("a");a.href=e.url;a.target="_blank";a.rel="noopener";a.textContent=/github/.test(e.url)?"open on GitHub":"open on X";p.appendChild(a)};
+    if(instant){p.textContent=e.text;link();return Promise.resolve()}
     return new Promise(done=>{let i=0;const c=document.createElement("span");c.className="cur";p.appendChild(c);face.set("type");
-      (function step(){if(i>=e.text.length){c.remove();done();return}
+      (function step(){if(i>=e.text.length){c.remove();link();done();return}
         const ch=e.text[i++];c.before(ch);bottom();setTimeout(step,calm?0:/[.,]/.test(ch)?130:14+Math.random()*26)})()});
   }
   async function pump(){if(typing)return;typing=true;while(queue.length){const e=queue.shift();await line(e,e.instant);if(!e.instant)await new Promise(r=>setTimeout(r,380))}typing=false;face.set(document.activeElement===$("gText")?"listen":"rest");idle();bottom()}
@@ -86,7 +87,7 @@
     $("gLed").innerHTML=(f.entries||[]).map(e=>'<div class="g-l"><span class="sm">'+esc(e.d)+"</span><span>"+(e.tx?'<a href="https://solscan.io/tx/'+encodeURIComponent(e.tx)+'" target="_blank" rel="noopener">'+esc(e.t)+"</a>":esc(e.t))+"</span><b>"+usd(e.usd)+"</b></div>").join("");
     requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll("#gGoals u").forEach(u=>u.style.width=u.dataset.w+"%"),300));tick();
   }
-  let first=true;
+  let first=true,firstFeed=true;
   function state(s){
     if(!s)return;
     $("gWake").textContent=s.awake?"Awake":"Asleep until launch";$("gNow").textContent=s.now;face.awake(!!s.awake);idleText=s.awake?"watching the chain":"asleep until launch";
@@ -101,8 +102,11 @@
   }
   function feed(){return get("/api/v1/gripp/feed").then(d=>{if(!d||!d.ok)return;
     T.inbox=d.waiting?d.waiting+" waiting":"open";$("gWait").textContent=d.waiting?d.waiting+" in his inbox":"Inbox open";tick();
-    const a=[];(d.items||[]).slice().reverse().forEach(m=>{a.push({id:"q"+m.t+m.text,when:stamp(m.t*1000),kind:m.kind==="idea"?"idea":"asked",text:m.text,cls:"q"});a.push({id:"a"+m.t+m.text,when:stamp(m.t*1000),kind:m.kind==="idea"&&VERDICT[m.verdict]?"verdict, "+VERDICT[m.verdict]:"answer",text:m.answer})});
-    say(a,false)})}
+    const a=[];(d.items||[]).slice().reverse().forEach(m=>{a.push({tt:m.t,id:"q"+m.t+m.text,when:stamp(m.t*1000),kind:m.kind==="idea"?"idea":"asked",text:m.text,cls:"q"});a.push({tt:m.t+.5,id:"a"+m.t+m.text,when:stamp(m.t*1000),kind:m.kind==="idea"&&VERDICT[m.verdict]?"verdict, "+VERDICT[m.verdict]:"answer",text:m.answer})});
+    /* what he did on his own: posts, research notes, fees counted, each with a link when there is something to open */
+    (d.log||[]).forEach(l=>a.push({tt:l.t,id:"v"+l.t+l.k,when:stamp(l.t*1000),kind:l.k,text:l.s,url:l.u}));
+    a.sort((x,y)=>x.tt-y.tt);if(d.log)T.log=(T.log||0)+d.log.length-(T.logAdd||0),T.logAdd=d.log.length;
+    say(a,firstFeed);firstFeed=false})}
 
   /* ---- talking to him ---- */
   let kind="q";const PH={q:"What are you building next?",idea:"What should Gripp build, and why?"};
