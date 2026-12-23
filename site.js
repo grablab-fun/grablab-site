@@ -200,8 +200,8 @@ function bookingHTML(){
     </form>
     <div class="booking-done" id="bookingDone" hidden>
       <div class="bk-check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></div>
-      <h4>Inquiry ready.</h4>
-      <p>Your email app just opened with everything filled in. Hit send and we reply fast.</p>
+      <h4 id="bookingDoneT">Inquiry sent.</h4>
+      <p id="bookingDoneP">We got it.<br>We reply fast at the contact you left.</p>
       <button class="btn btn-ghost" id="bookingDoneClose">Close</button>
     </div>
   </div>`;
@@ -675,7 +675,7 @@ document.addEventListener("click", e=>{
 });
 document.addEventListener("keydown", e=>{ if (e.key==="Escape") closeWallet(); });
 
-/* ---------------- booking modal (Book a launch night) : inquiry form, opens an email, no backend ---------------- */
+/* ---------------- booking modal (Book a launch night) : inquiry form, saved by the api, email draft as fallback ---------------- */
 (function booking(){
   const ov = document.getElementById("bookingOverlay"); if (!ov) return;
   const form = ov.querySelector("#bookingForm"), done = ov.querySelector("#bookingDone");
@@ -708,8 +708,14 @@ document.addEventListener("keydown", e=>{ if (e.key==="Escape") closeWallet(); }
       ``,
       `Sent from grablab.fun`
     ].join("\n");
-    window.location.href = `mailto:contact@grablab.fun?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    if (form) form.hidden = true; if (done) done.hidden = false;
+    /* the inquiry is saved on our side; the email draft is only the fallback when that fails */
+    const btn = form.querySelector(".bk-submit"); if (btn.disabled) return; btn.disabled = true;
+    const show = sent => {
+      if (!sent){ ov.querySelector("#bookingDoneT").textContent = "Inquiry ready."; ov.querySelector("#bookingDoneP").textContent = "Your email app just opened with everything filled in. Hit send and we reply fast."; window.location.href = `mailto:contact@grablab.fun?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; }
+      btn.disabled = false; form.hidden = true; if (done) done.hidden = false;
+    };
+    fetch("/api/v1/rent", { method:"POST", credentials:"same-origin", headers:{ "content-type":"application/json" }, body: JSON.stringify({ project: g("project"), name: g("name"), contact: g("contact"), format: chosen("format"), when: chosen("when"), details: g("details") }) })
+      .then(r => show(r.ok)).catch(() => show(false));
   });
   /* any "Book a launch night" / "Be the first project" CTA opens the form instead of a raw mailto */
   document.addEventListener("click", e=>{
